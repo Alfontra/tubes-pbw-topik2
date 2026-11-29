@@ -26,11 +26,37 @@
         </navbar>
         
         <div class="content">
-            <div class="user-container">
-                <div class="columns">
-                    <h3>No</h3>
-                    <h3>Username</h3>
-                    <h3>Nama Lengkap</h3>
+            <div class="table-container">
+                <table id="dataPengguna">
+                    <thead>
+                        <!-- nama kolom -->
+                        <tr>
+                            <th id="No"><h3>No</h3></th>
+                            <th id="Username"><h3>Username</h3></th>
+                            <th id="Name-Lengkap"><h3>Nama Lengkap</h3></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- data pengguna -->
+                        <tr th:each="user, iter : ${users}">
+                            <td th:text="${iter.count}">1</td>
+                            <td th:text="${user.username}">CookMaster</td>
+                            <td th:text="${user.namaLengkap}">Thomas Wilbert Alfontra</td>
+                            <td>
+                            <a th:href="@{/hapus/{id}(id=${user.id})}">
+                                <button class="buttonHapus">
+                                    <img class="imgHapus" th:src="@{/images/tempatSampah.png}" src="../static/images/tempatSampah.png" alt="Hapus">
+                                </button>
+                            </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                    
+                    </table>
+
+                <div class="pagination">
+                    <button class="page">1</button>
                 </div>
             </div>
         </div>
