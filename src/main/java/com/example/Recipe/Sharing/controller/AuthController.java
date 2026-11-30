@@ -1,10 +1,23 @@
 package com.example.Recipe.Sharing.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 
-@Controller 
-@RequestMapping ("/Auth")
+@Controller // Pastikan menggunakan @Controller (bukan @RestController)
 public class AuthController {
-    
+
+    @GetMapping("/LoginUser")
+    public String showLoginUserPage() {
+        return "LoginUser"; // Merujuk ke templates/LoginUser.html
+    }
+
+    @GetMapping ("/LoginAdmin")
+    public String showLoginAdminPage() {
+        return "LoginAdmin";
+    }
+
+    @GetMapping ("/SignUp")
+    public String showSignupUserPage() {
+        return "SignUp";
+    }
 }
