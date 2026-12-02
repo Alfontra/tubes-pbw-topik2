@@ -19,24 +19,6 @@ body{
     align-items: center;
 }
 
-.searchBar{
-    background-color: #ffffff;
-    display: flex;
-    width: 350px;
-    height: 35px;
-    border-radius: 5px;
-    color: black;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
-}
-
-.searchBar input{
-    border:none;
-    font-size: 15px;
-    outline: none;
-}
-
 .AksiNavD{
     display: flex;
     justify-content: space-between;
@@ -78,41 +60,41 @@ body{
 
 .tambahCard{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     border-radius: 10px;
     background-color: #E2DFD2;
-    min-height: 100%;  
-    width: 100%;
+    width: 40%;
+    height: 100px;
     padding: 10px;
     justify-content: space-between;
+    align-items: center;
 }
 
-.buttonHapus{
-    background: none;
-    border: none; 
-    cursor: pointer;
-    padding-right: 7px;
-}
-
-.imgHapus{
-    height: 20px;
-    width: 20px;
-    filter: brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(2352%) hue-rotate(346deg) brightness(95%) contrast(97%);
-}
-
-/* pagination */
-.pagination{
-    display: flex;
-    justify-content: flex-end;
-    padding: 10px 20px 20px 10px;
-}
-
-.page{
+.newCategory{
     background-color: #ffffff;
-    border-radius: 3px;
-    padding: 5px 10px;
-    border-radius: 3px;
+    display: flex;
+    width: 70%;
+    height: 50px;
+    border-radius: 5px;
+    color: black;
+    align-items: center;
+    padding: 10px;
+}
+
+.newCategory input{
+    border:none;
+    font-size: 15px;
+    outline: none;
+}
+
+#addCategory{
+    width: 100px;
+    height: 50px;
+    border-radius: 5px;
     border: none;
-    font-weight: 650;
+    font-weight:500;
+    font-size: 25px;
     cursor: pointer;
+    color: white;
+    background-color: #02cf02;
 }
