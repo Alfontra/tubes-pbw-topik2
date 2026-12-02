@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link rel="stylesheet"  href="../static/css/LogSig.css" th:href="@{/css/LogSig.css}">
-    <title>Document</title>
+    <title>Login User</title>
+    <link rel="stylesheet" th:href="@{/css/LogSig.css}" href="/css/LogSig.css">
 </head>
 <body>
     <form class="containerLogSig" th:action="@{/LoginUser}" method="post">
