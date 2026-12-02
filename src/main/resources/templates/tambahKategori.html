@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tambah Kategori</title>
+
+        <!-- pake href buat interaksi tanpa bootRun -->
+        <link rel="stylesheet" href="../static/css/tambahKategori.css" th:href="@{/css/tambahKategori.css}">
+    </head>
+
+    <body>
+        <navbar class="navBar">
+            <h1 class="judul">Tambah Kategori</h1>
+
+            <div class="AksiNavD">
+                <!-- pake href buat interaksi tanpa bootRun -->
+                <button id="pageKategori" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori.html}'|"  >Back</button>
+            </div>
+        </navbar>
+        
+        <div class="content">
+            <div class="tambahCard">
+                p
+            </div>
+        </div>
+
+    </body>
+</html>

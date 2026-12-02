@@ -14,6 +14,15 @@
             <h1 class="judul">Daftar Pengguna</h1>
 
             <div class="AksiNavD">
+                <div class="sortBy">
+                    <!-- kurang th buat sort -->
+                    <a th:href="@">
+                        <button class="buttonSort">
+                            <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}" src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
+                        </button>
+                    </a>
+                </div>
+
                 <div class="searchBar">
                     <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
                     <input type="text" placeholder="cari nama pengguna" id="searchInput">   
