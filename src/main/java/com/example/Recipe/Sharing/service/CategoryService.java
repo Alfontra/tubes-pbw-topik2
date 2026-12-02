@@ -11,12 +11,8 @@ import com.example.Recipe.Sharing.repository.CategoryRepository;
 @Service 
 public class CategoryService {
     
-    private final CategoryRepository categoryRepository;
-
     @Autowired 
-    public CategoryService(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
-    }
+    private CategoryRepository categoryRepository;
 
     // menampilkan semua kategori
     public List<Category> getAllCategories() {
