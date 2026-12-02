@@ -14,9 +14,9 @@ body{
     background-color: #FFA658;
     display: flex;
     padding: 10px 32px;
-    justify-content: space-between;
     color: #ffffff;
     align-items: center;
+    gap: 20px;
 }
 
 .AksiNavD{
@@ -42,6 +42,24 @@ body{
     width: 20px;
 }
 
+.back{
+    display:flex;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    align-items:center;
+    background-color:#ffffff;
+    border:none;
+    cursor:pointer;
+    justify-content:center;
+    padding:0px;
+}
+
+#backIcon{
+    width:15px;
+    height:15px;
+}
+
 /* untuk tombol navigasi ke halaman Dashboard, Daftar Pengguna, dan Tambah Kategori */
 #pageKategori{
     height: 35px;
@@ -63,8 +81,8 @@ body{
     flex-direction: row;
     border-radius: 10px;
     background-color: #E2DFD2;
-    width: 40%;
-    height: 100px;
+    width: 375px;
+    height: 90px;
     padding: 10px;
     justify-content: space-between;
     align-items: center;
@@ -73,7 +91,7 @@ body{
 .newCategory{
     background-color: #ffffff;
     display: flex;
-    width: 70%;
+    width: 270px;
     height: 50px;
     border-radius: 5px;
     color: black;
@@ -88,7 +106,7 @@ body{
 }
 
 #addCategory{
-    width: 100px;
+    width: 75px;
     height: 50px;
     border-radius: 5px;
     border: none;

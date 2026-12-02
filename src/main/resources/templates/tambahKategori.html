@@ -11,12 +11,11 @@
 
     <body>
         <navbar class="navBar">
+            <button class="back" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori.html}'|">
+                <img src="../static/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
+            </button>
+            
             <h1 class="judul">Tambah Kategori</h1>
-
-            <div class="AksiNavD">
-                <!-- pake href buat interaksi tanpa bootRun -->
-                <button id="pageKategori" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori.html}'|"  >Back</button>
-            </div>
         </navbar>
         
         <div class="content">
