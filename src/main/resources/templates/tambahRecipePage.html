@@ -13,8 +13,64 @@
             <img src="../static/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
         </button>
         <h1 class="judul">Tambah Recipe</h1>
-        
+
     </navbar>
 
+    <main id="containerTambah" class="containerRecipe">
+        <form id="formTambahRecipe" class="formRecipe" method="post" action="#" th:action="@{/tambahRecipe}" enctype="multipart/form-data">
+
+            <div class="kolomKiri">
+                <div class="grupInput">
+                    <label for="inputJudul">judul</label>
+                    <input type="text" id="inputJudul" name="title" maxlength="150" required>
+                </div>
+
+                <div class="grupInput">
+                    <select id="pilihKategori" class="pilihKategori" aria-label="Pilih kategori">
+                        <option value="" selected disabled>Pilih kategori</option>
+                        <option value="1" th:each="kat : ${categories}" th:value="${kat.id}" th:text="${kat.name}">pedas</option>
+                        <option value="2" th:remove="all">daging</option>
+                        <option value="3" th:remove="all">sayur</option>
+                    </select>
+
+                    <ul id="daftarKategori" class="daftarKategori">
+                        <li class="tagKategori" th:remove="all">
+                            <span>pedas</span>
+                            <input type="hidden" name="categoryIds" value="1">
+                            <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
+                        </li>
+                        <li class="tagKategori" th:remove="all">
+                            <span>daging</span>
+                            <input type="hidden" name="categoryIds" value="2">
+                            <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="grupInput">
+                    <label for="inputDeskripsi">deskripsi</label>
+                    <textarea id="inputDeskripsi" name="description" maxlength="100" required></textarea>
+                </div>
+
+                <div class="grupInput">
+                    <label for="inputFoto">foto masakan</label>
+                    <input type="file" id="inputFoto" name="photo" accept="image/*" required>
+                </div>
+            </div>
+
+            <div class="kolomKanan">
+                <div class="grupInput">
+                    <label for="inputInstruksi">Instruksi</label>
+                    <textarea id="inputInstruksi" name="instruction" required></textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="aksiRecipe">
+            <button type="submit" form="formTambahRecipe" class="tombolSimpan">Tambah</button>
+        </div>
+    </main>
+
+    <script src="../static/js/formRecipe.js" th:src="@{/js/formRecipe.js}" defer></script>
 </body>
 </html>

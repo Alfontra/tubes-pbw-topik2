@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -209,3 +208,235 @@ body{
 
 /*tambah & edit recipe */
 
+body:has(.containerRecipe){
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.containerRecipe{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 32px;
+}
+
+.formRecipe{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    align-items: start;
+}
+
+.kolomKiri{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 320px;
+}
+
+.grupInput{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grupInput label{
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.grupInput input[type="text"],
+.grupInput textarea{
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.grupInput input[type="text"]{
+    height: 50px;
+}
+
+.grupInput textarea{
+    resize: vertical;
+}
+
+.grupInput input[type="file"]{
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.grupInput input[type="file"]::file-selector-button{
+    height: 40px;
+    margin-right: 12px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #FFA658;
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#inputDeskripsi{
+    min-height: 82px;
+}
+
+#inputInstruksi{
+    min-height: 320px;
+}
+
+.grupInput input:focus,
+.grupInput textarea:focus,
+.pilihKategori:focus{
+    outline: 3px solid rgba(255, 166, 88, 0.5);
+}
+
+.pilihKategori{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 170px;
+    height: 46px;
+    padding: 0 40px 0 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    background: #FFA658 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 0h12L6 10z' fill='white'/%3E%3C/svg%3E") no-repeat right 12px center / 13px;
+}
+
+.pilihKategori option{
+    color: #000000;
+    background-color: #ffffff;
+}
+
+.daftarKategori{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tagKategori{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 10px 0 22px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hapusTag{
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    background-image: url("../images/streamline_delete-1.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px;
+    cursor: pointer;
+}
+
+.hapusTag:hover{
+    background-color: #eeeeee;
+}
+
+.aksiRecipe{
+    margin-top: auto;
+    padding-top: 40px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.tombolHapus,
+.tombolSimpan{
+    height: 47px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tombolHapus{
+    width: 64px;
+    background-color: #FF4545;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tombolHapus img{
+    width: 26px;
+    height: 26px;
+}
+
+.tombolHapus:hover{
+    background-color: #e53030;
+}
+
+.tombolSimpan{
+    width: 170px;
+    background-color: #FFA658;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tombolSimpan:hover{
+    background-color: #f28c38;
+}
+
+@media (max-width: 768px){
+    .containerRecipe{
+        padding: 16px;
+    }
+
+    .formRecipe{
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+    }
+
+    .kolomKiri{
+        max-width: none;
+    }
+
+    #inputInstruksi{
+        min-height: 220px;
+    }
+
+    .aksiRecipe{
+        position: sticky;
+        bottom: 0;
+        background-color: #ffffff;
+        padding: 12px 0;
+        margin-top: 24px;
+    }
+
+    .tombolSimpan{
+        flex: 1;
+        width: auto;
+    }
+}
+
+@media (max-width: 400px){
+    .pilihKategori{
+        width: 100%;
+    }
+
+    .daftarKategori{
+        gap: 10px;
+    }
+}
