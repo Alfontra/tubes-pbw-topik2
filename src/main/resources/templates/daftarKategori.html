@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Daftar Kategori</title>
+
+        <!-- pake href buat interaksi tanpa bootRun -->
+        <link rel="stylesheet" href="../static/css/daftarKategori.css" th:href="@{/css/daftarKategori.css}">
+    </head>
+
+    <body>
+        <navbar class="navBar">
+            <h1 class="judul">Daftar Kategori</h1>
+
+            <div class="AksiNavD">
+                <div class="tambahKategori">
+                    <button id="pageTambah" onclick="location.href='tambahKategori.html'" th:onclick="|location.href='@{/tambahKategori.html}'|"  >Tambah Kategori</button>
+                </div>
+
+                <div class="sortBy">
+                    <!-- kurang th buat sort -->
+                    <a th:href="@">
+                        <button class="buttonSort">
+                            <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}" src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
+                        </button>
+                    </a>
+                </div>
+
+                <div class="searchBar">
+                    <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
+                    <input type="text" placeholder="cari kategori" id="searchInput">   
+                </div>
+
+                <!-- pake href buat interaksi tanpa bootRun -->
+                <button id="pageDashboard" onclick="location.href='dashboardAdmin.html'" th:onclick="|location.href='@{/dashboardAdmin.html}'|"  >Home</button>
+                <button id="pagePengguna" onclick="location.href='daftarPengguna.html'" th:onclick="|location.href='@{/daftarPengguna.html}'|"  >Pengguna</button>
+            </div>
+        </navbar>
+        
+        <div class="content">
+            <div class="table-container">
+                <table id="dataKategori">
+                    <thead>
+                        <!-- nama kolom -->
+                        <tr>
+                            <th id="No"><h3>No</h3></th>
+                            <th id="Kategori"><h3>Kategori</h3></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- data kategori -->
+                        <tr th:each="cat, iter : ${categories}">
+                            <td th:text="${iter.count}">1</td>
+                            <td th:text="${cat.category}">Pedas</td>
+                            <td>
+                                <!-- cek th ini -->
+                            <a th:href="@{/hapus/{id}(id=${user.id})}">
+                                <button class="buttonHapus">
+                                    <img class="imgHapus" th:src="@{/images/tempatSampah.png}" src="../static/images/tempatSampah.png" alt="Hapus">
+                                </button>
+                            </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                    
+                    </table>
+
+                <div class="pagination">
+                    <button class="page">1</button>
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>

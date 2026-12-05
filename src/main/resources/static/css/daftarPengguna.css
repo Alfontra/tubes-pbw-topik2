@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background-color: #ffffff;
+}
+
+/*untuk dashboard*/
+.navBar{
+    background-color: #FFA658;
+    display: flex;
+    padding: 10px 32px;
+    justify-content: space-between;
+    color: #ffffff;
+    align-items: center;
+}
+
+.searchBar{
+    background-color: #ffffff;
+    display: flex;
+    width: 350px;
+    height: 35px;
+    border-radius: 5px;
+    color: black;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.searchBar input{
+    border:none;
+    font-size: 15px;
+    outline: none;
+}
+
+.AksiNavD{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.buttonSort{
+    background: none;
+    border: none; 
+    cursor: pointer;
+    padding-top: 8px;
+    background-color: white;
+    border-radius: 5px;
+    height: 35px;
+    width: 35px;
+}
+
+.imgSort{
+    height: 20px;
+    width: 20px;
+}
+
+/* untuk tombol navigasi ke halaman Dashboard dan Kategori */
+#pageDashboard, #pageKategori{
+    height: 35px;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+/* untuk content */
+.content{
+    padding: 20px;
+    height: 880px;
+}
+
+.table-container{
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background-color: #E2DFD2;
+    min-height: 100%;  
+    width: 100%;
+    padding: 10px;
+    justify-content: space-between;
+}
+
+th, td{
+    padding: 10px 15px;
+    text-align: left;
+}
+
+tbody tr{
+    background-color: white;
+}
+
+table{
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+}
+
+#No{
+    width: 10%;
+}
+
+#Username{
+    width: 30%;
+}
+
+#Name-Lengkap{
+    width: 60%;
+}
+
+.buttonHapus{
+    background: none;
+    border: none; 
+    cursor: pointer;
+    padding-right: 7px;
+}
+
+.imgHapus{
+    height: 20px;
+    width: 20px;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(2352%) hue-rotate(346deg) brightness(95%) contrast(97%);
+}
+
+/* pagination */
+.pagination{
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 20px 20px 10px;
+}
+
+.page{
+    background-color: #ffffff;
+    border-radius: 3px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: none;
+    font-weight: 650;
+    cursor: pointer;
+}

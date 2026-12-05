@@ -1,0 +1,442 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background-color: #ffffff;
+}
+/*untuk dashboard*/
+.navBar{
+    background-color: #FFA658;
+    display: flex;
+    padding: 10px 32px;
+    justify-content: space-between;
+    color: #ffffff;
+    align-items: center;
+}
+
+
+.AksiNavD{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.searchBar{
+    background-color: #ffffff;
+    display: flex;
+    width: 350px;
+    height: 35px;
+    border-radius: 10px;
+    color: black;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.searchBar input{
+    border:none;
+    font-size: 15px;
+    outline: none;
+}
+
+#pageAddRecipe{
+    height: 35px;
+    border-radius: 3px;
+    border: none;
+    padding: 5px;
+    font-weight:500;
+    cursor:pointer;
+}
+/*buat layout recipe & card recipe*/
+
+.IsiDashboard{
+    max-width: 1100px;
+    padding: 30px;
+}
+
+.layoutRecipe{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.cardRecipe{
+    position: relative;
+    background-color: #e2e2e2;
+    border-radius: 8px;
+    overflow: hidden;
+
+}
+
+.detailRecipe{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+
+}
+
+.gambarResep{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.divJudul{
+    padding: 14px;
+    min-height: 75px;
+    display: flex;
+    align-items:flex-start;
+}
+
+.judulResep{
+    font-size: 15px;
+    font-weight: 600;
+}
+.tombolEdit{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #FFA658;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.tombolEdit img{
+    width: 16px;
+    height: 16px;
+}
+
+
+
+/*navbar untuk edit tambah Recipe */
+.navBarV2{
+    background-color: #FFA658;
+    display: flex;
+    padding: 10px 32px;
+    color: #ffffff;
+    align-items: center;
+    gap : 20px;
+}
+
+.back{
+    display:flex;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    align-items:center;
+    background-color:#ffffff;
+    border:none;
+    cursor:pointer;
+    justify-content:center;
+    padding:0px;
+}
+
+#backIcon{
+    width:15px;
+    height:15px;
+}
+
+/* layout isi konten resep*/
+
+#ContainerIsi{
+    display:flex;
+    gap:40px;
+    padding:30px;
+    max-width: 1100px;
+    align-items: flex-start;
+}
+
+.keteranganIsi{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    width: 200px;
+}
+
+.instruksiResep{
+    display:flex;
+    flex-direction:column;
+
+}
+
+#gambarDetailResep{
+    width: 100%;
+    height:250px;
+    object-fit: cover;
+    display: block;
+}
+
+#judul-Resep{
+    font-size:28px ;
+    font-weight: 700;
+}
+
+.containerKategori{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.kategoriResep{
+    background: #FFA658;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    border-radius: 3px ;
+    padding: 4px;
+}
+
+.tahapanRecipe{
+    white-space: pre-line;
+}
+
+
+
+
+
+/*tambah & edit recipe */
+
+body:has(.containerRecipe){
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.containerRecipe{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 32px;
+}
+
+.formRecipe{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    align-items: start;
+}
+
+.kolomKiri{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 320px;
+}
+
+.grupInput{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grupInput label{
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.grupInput input[type="text"],
+.grupInput textarea{
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.grupInput input[type="text"]{
+    height: 50px;
+}
+
+.grupInput textarea{
+    resize: vertical;
+}
+
+.grupInput input[type="file"]{
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.grupInput input[type="file"]::file-selector-button{
+    height: 40px;
+    margin-right: 12px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #FFA658;
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#inputDeskripsi{
+    min-height: 82px;
+}
+
+#inputInstruksi{
+    min-height: 320px;
+}
+
+.grupInput input:focus,
+.grupInput textarea:focus,
+.pilihKategori:focus{
+    outline: 3px solid rgba(255, 166, 88, 0.5);
+}
+
+.pilihKategori{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 170px;
+    height: 46px;
+    padding: 0 40px 0 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    background: #FFA658 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 0h12L6 10z' fill='white'/%3E%3C/svg%3E") no-repeat right 12px center / 13px;
+}
+
+.pilihKategori option{
+    color: #000000;
+    background-color: #ffffff;
+}
+
+.daftarKategori{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tagKategori{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 10px 0 22px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hapusTag{
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    background-image: url("../images/streamline_delete-1.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px;
+    cursor: pointer;
+}
+
+.hapusTag:hover{
+    background-color: #eeeeee;
+}
+
+.aksiRecipe{
+    margin-top: auto;
+    padding-top: 40px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.tombolHapus,
+.tombolSimpan{
+    height: 47px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tombolHapus{
+    width: 64px;
+    background-color: #FF4545;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tombolHapus img{
+    width: 26px;
+    height: 26px;
+}
+
+.tombolHapus:hover{
+    background-color: #e53030;
+}
+
+.tombolSimpan{
+    width: 170px;
+    background-color: #FFA658;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tombolSimpan:hover{
+    background-color: #f28c38;
+}
+
+@media (max-width: 768px){
+    .containerRecipe{
+        padding: 16px;
+    }
+
+    .formRecipe{
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+    }
+
+    .kolomKiri{
+        max-width: none;
+    }
+
+    #inputInstruksi{
+        min-height: 220px;
+    }
+
+    .aksiRecipe{
+        position: sticky;
+        bottom: 0;
+        background-color: #ffffff;
+        padding: 12px 0;
+        margin-top: 24px;
+    }
+
+    .tombolSimpan{
+        flex: 1;
+        width: auto;
+    }
+}
+
+@media (max-width: 400px){
+    .pilihKategori{
+        width: 100%;
+    }
+
+    .daftarKategori{
+        gap: 10px;
+    }
+}
