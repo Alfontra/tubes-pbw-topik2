@@ -1,12 +1,9 @@
-package com.example.Recipe.Sharing.service;
+package com.example.Recipe.Sharing.user;
 
 import java.util.Optional;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import com.example.Recipe.Sharing.model.User;
-import com.example.Recipe.Sharing.repository.UserRepository;
 
 @Service 
 public class AuthService {
@@ -20,30 +17,33 @@ public class AuthService {
 
     private boolean isBlank(String teks) {
         if (teks == null || teks.trim().isEmpty()) {
-            return false;
-        }else{
             return true;
+        }else{
+            return false;
         }
     }
 
-    public void register(String email, String username, String rawPass) {
+    public void register(String username, String email, String rawPass) {
         if (isBlank(email) || isBlank(username) || isBlank(rawPass)) {
             throw new IllegalArgumentException("email, username dan password tidak boleh kosong");
         }
 
         String emailBersih = email.trim().toLowerCase();
+        String usernameBersih = username.trim();
 
         if (userRepository.existByEmail(emailBersih)) {
             throw new IllegalArgumentException("email sudah terdaftar");
-        }else if (userRepository.existByUsername(username)) {
+        }else if (userRepository.existByUsername(usernameBersih)) {
             throw new IllegalArgumentException("username sudah terdaftar");
         }
 
         User user = new User();
         user.setEmail(emailBersih);
-        user.setUsername(username);
+        user.setUsername(usernameBersih);
         user.setPassword_hash(encoder.encode(rawPass));
         user.setRole("user");
+
+        userRepository.save(user);
     }
 
     public Optional<User> login(String email, String rawPass, String role){

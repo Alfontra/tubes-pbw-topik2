@@ -1,4 +1,4 @@
-package com.example.Recipe.Sharing.repository;
+package com.example.Recipe.Sharing.user;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -9,16 +9,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.example.Recipe.Sharing.model.User;
-
 @Repository 
 public class JdbcUserRepository implements UserRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
     @Override
-    public void save(User user) throws Exception {
-        String sql = "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?, ?)";
+    public void save(User user){
+        String sql = "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)";
         jdbcTemplate.update(sql, user.getUsername(), user.getEmail(), user.getPassword_hash(), user.getRole());
     }
 

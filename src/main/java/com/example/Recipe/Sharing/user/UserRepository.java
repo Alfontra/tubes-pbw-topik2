@@ -1,14 +1,12 @@
-package com.example.Recipe.Sharing.repository;
+package com.example.Recipe.Sharing.user;
 
 import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
-import com.example.Recipe.Sharing.model.User;
-
 @Repository 
 public interface UserRepository {
-    void save(User user) throws Exception;
+    void save(User user);
     Optional<User> findByEmail(String email);
     boolean existByEmail(String email);
     boolean existByUsername(String username);

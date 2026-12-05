@@ -1,4 +1,4 @@
-package com.example.Recipe.Sharing.controller;
+package com.example.Recipe.Sharing.category;
 
 import java.util.List;
 
@@ -7,9 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import com.example.Recipe.Sharing.model.Category;
-import com.example.Recipe.Sharing.service.CategoryService;
 
 @Controller 
 @RequestMapping("/categories")

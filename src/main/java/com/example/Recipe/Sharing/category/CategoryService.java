@@ -1,12 +1,9 @@
-package com.example.Recipe.Sharing.service;
+package com.example.Recipe.Sharing.category;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import com.example.Recipe.Sharing.model.Category;
-import com.example.Recipe.Sharing.repository.CategoryRepository;
 
 @Service 
 public class CategoryService {
