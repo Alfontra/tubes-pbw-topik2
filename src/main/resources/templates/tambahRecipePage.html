@@ -12,8 +12,7 @@
 <body>
     <navbar class="navBarV2">
         <button class="back" th:onclick="|location.href='@{/dashboardUser}'|">
-            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}"
-                alt="back" id="backIcon">
+            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}" alt="back" id="backIcon">
         </button>
         <h1 class="judul">Tambah Recipe</h1>
 
@@ -52,7 +51,7 @@
 
                 <div class="grupInput">
                     <label for="inputDeskripsi">deskripsi</label>
-                    <textarea id="inputDeskripsi" name="description" maxlength="100" required></textarea>
+                    <textarea id="inputDeskripsi" name="description" maxlength="300" required></textarea>
                 </div>
 
                 <div class="grupInput">
@@ -64,7 +63,7 @@
             <div class="kolomKanan">
                 <div class="grupInput">
                     <label for="inputInstruksi">Instruksi</label>
-                    <textarea id="inputInstruksi" name="instruction" required></textarea>
+                    <textarea id="inputInstruksi" name="instructions" required></textarea>
                 </div>
             </div>
         </form>
