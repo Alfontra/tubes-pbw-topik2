@@ -37,12 +37,7 @@
                     <ul id="daftarKategori" class="daftarKategori">
                         <li class="tagKategori" th:each="kat : ${selectedCategories}">
                             <span th:text="${kat.name}">pedas</span>
-                            <input type="hidden" name="categoryIds" value="1" th:value="${kat.id}">
-                            <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
-                        </li>
-                        <li class="tagKategori" th:remove="all">
-                            <span>daging</span>
-                            <input type="hidden" name="categoryIds" value="2">
+                            <input type="hidden" name="IdKategori" value="1" th:value="${kat.id}">
                             <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
                         </li>
                     </ul>
@@ -50,7 +45,7 @@
 
                 <div class="grupInput">
                     <label for="inputDeskripsi">deskripsi</label>
-                    <textarea id="inputDeskripsi" name="description" maxlength="300" required th:text="${recipe?.description}"></textarea>
+                    <textarea id="inputDeskripsi" name="description" maxlength="100" required th:text="${recipe?.description}"></textarea>
                 </div>
             </div>
 
@@ -74,6 +69,6 @@
         </div>
     </main>
 
-    <script src="../static/js/formRecipe.js" th:src="@{/js/formRecipe.js}" defer></script>
+    <script src="../static/js/EditAddRecipe.js" th:src="@{/js/EditAddRecipe.js}" defer></script>
 </body>
 </html>
