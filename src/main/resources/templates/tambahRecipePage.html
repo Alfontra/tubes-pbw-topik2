@@ -12,8 +12,7 @@
 <body>
     <navbar class="navBarV2">
         <button class="back" th:onclick="|location.href='@{/dashboardUser}'|">
-            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}"
-                alt="back" id="backIcon">
+            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}" alt="back" id="backIcon">
         </button>
         <h1 class="judul">Tambah Recipe</h1>
 
@@ -32,21 +31,9 @@
                     <select id="pilihKategori" class="pilihKategori" aria-label="Pilih kategori">
                         <option value="" selected disabled>Pilih kategori</option>
                         <option value="1" th:each="kat : ${categories}" th:value="${kat.id}" th:text="${kat.name}">pedas</option>
-                        <option value="2" th:remove="all">daging</option>
-                        <option value="3" th:remove="all">sayur</option>
                     </select>
 
                     <ul id="daftarKategori" class="daftarKategori">
-                        <li class="tagKategori" th:remove="all">
-                            <span>pedas</span>
-                            <input type="hidden" name="categoryIds" value="1">
-                            <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
-                        </li>
-                        <li class="tagKategori" th:remove="all">
-                            <span>daging</span>
-                            <input type="hidden" name="categoryIds" value="2">
-                            <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
-                        </li>
                     </ul>
                 </div>
 
@@ -64,7 +51,7 @@
             <div class="kolomKanan">
                 <div class="grupInput">
                     <label for="inputInstruksi">Instruksi</label>
-                    <textarea id="inputInstruksi" name="instruction" required></textarea>
+                    <textarea id="inputInstruksi" name="instructions" required></textarea>
                 </div>
             </div>
         </form>
@@ -74,7 +61,7 @@
         </div>
     </main>
 
-    <script src="../static/js/formRecipe.js" th:src="@{/js/formRecipe.js}" defer></script>
+    <script src="../static/js/EditAddRecipe.js" th:src="@{/js/EditAddRecipe.js}" defer></script>
 </body>
 
 </html>

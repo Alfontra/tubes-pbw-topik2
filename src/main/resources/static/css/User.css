@@ -261,7 +261,7 @@ body:has(.containerRecipe){
 }
 
 .grupInput textarea{
-    resize: vertical;
+    resize: none;
 }
 
 .grupInput input[type="file"]{
@@ -297,19 +297,18 @@ body:has(.containerRecipe){
 }
 
 .pilihKategori{
-    appearance: none;
-    -webkit-appearance: none;
-    width: 170px;
-    height: 46px;
-    padding: 0 40px 0 20px;
+   width: 165px;
+    height: 42px;
+    padding: 0 14px;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
+    background-color: #FFA658;
+    color: #ffffff;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff;
     cursor: pointer;
-    background: #FFA658 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 0h12L6 10z' fill='white'/%3E%3C/svg%3E") no-repeat right 12px center / 13px;
+    outline: none;
 }
 
 .pilihKategori option{
