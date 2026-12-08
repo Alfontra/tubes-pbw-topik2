@@ -1,28 +1,101 @@
 package com.example.Recipe.Sharing.recipe;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
-@Service 
+@Service
 public class RecipeService {
-    
+
     @Autowired
     private RecipeRepository recipeRepository;
-    
 
     public RecipeService(RecipeRepository recipeRepository) {
         this.recipeRepository = recipeRepository;
     }
-    
+
     public List<Recipe> getAllRecipes(Integer userId) {
         List<Recipe> recipes = recipeRepository.findAll();
 
         for (Recipe recipe : recipes) {
-            recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);;
+            recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);
+            ;
         }
 
         return recipes;
+    }
+
+    @Value("${app.upload-dir}")
+    private String uploadDir;
+
+    private static final Map<String, String> EKSTENSI = Map.of(
+            "image/jpeg", ".jpg",
+            "image/png", ".png",
+            "image/webp", ".webp");
+    
+    private String simpanFoto(MultipartFile foto) throws IOException {
+        if (foto == null || foto.isEmpty()) {
+            throw new IllegalArgumentException("Foto wajib diisi");
+        }
+
+        String ekstensi = EKSTENSI.get(foto.getContentType());
+        if (ekstensi == null) {
+            throw new IllegalArgumentException("Foto harus berformat JPG, PNG, atau WEBP");
+        }
+
+        String namaFile = UUID.randomUUID() + ekstensi;
+
+        Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
+        Files.createDirectories(folder);
+        foto.transferTo(folder.resolve(namaFile));
+
+        return "/uploads/" + namaFile;
+    }
+
+    @Transactional
+    public void addRecipe(int userId, String title, String description, String instruction,
+            List<Integer> categoryIds, MultipartFile photo) throws IOException {
+
+        if (title == null || title.isBlank() || description == null || description.isBlank()
+                || instruction == null || instruction.isBlank()) {
+            throw new IllegalArgumentException("Judul, deskripsi, dan instruksi tidak boleh kosong");
+        }
+
+        if (description.length() > 100) {
+            throw new IllegalArgumentException("Deskripsi maksimal 100 karakter");
+        }
+
+        String photoPath = simpanFoto(photo);
+
+        try {
+            Recipe recipe = new Recipe();
+            recipe.setUser_id(userId);
+            recipe.setTitle(title);
+            recipe.setDescription(description);
+            recipe.setInstruction(instruction);
+            recipe.setPhoto_path(photoPath);
+
+            int recipeId = recipeRepository.save(recipe);
+
+            if (categoryIds != null) {
+                for (Integer categoryId : categoryIds) {
+                    recipeRepository.addCategory(recipeId, categoryId);
+                }
+            }
+        } catch (RuntimeException e) {
+            Files.deleteIfExists(Paths.get(uploadDir).toAbsolutePath().normalize()
+                    .resolve(Paths.get(photoPath).getFileName().toString()));
+            throw e;
+        }
     }
 }

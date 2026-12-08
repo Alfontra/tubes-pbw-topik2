@@ -32,4 +32,27 @@ public class RecipeRepository {
             return recipe;
         });
     }
+
+    // menyimpan resep, mengembalikan id yang dibuat sql
+    public int save(Recipe recipe) {
+        String sql = """
+                INSERT INTO recipes (user_id, title, description, instructions, photo_path)
+                VALUES (?,?,?,?,?)
+                RETURNING id
+        """;
+
+        return jdbcTemplate.queryForObject(sql, Integer.class,
+                recipe.getUser_id(),
+                recipe.getTitle(),
+                recipe.getDescription(),
+                recipe.getInstruction(),
+                recipe.getPhoto_path()
+        );
+    }
+
+    // menghubungkan resep dengan 1 kategori
+    public void addCategory(int recipeId, int caegoryId) {
+        String sql = "INSERT INTO recipe_categories (recipe_id, category_id) VALUES (?,?)";
+        jdbcTemplate.update(sql, recipeId, caegoryId);
+    }
 }

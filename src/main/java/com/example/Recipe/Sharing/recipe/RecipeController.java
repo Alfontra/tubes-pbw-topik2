@@ -1,18 +1,29 @@
 package com.example.Recipe.Sharing.recipe;
 
+import java.io.IOException;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.example.Recipe.Sharing.category.CategoryService;
 
 import jakarta.servlet.http.HttpSession;
 
-@Controller 
+@Controller
 public class RecipeController {
-    
-    private final RecipeService recipeService;
 
-    public RecipeController(RecipeService recipeService) {
+    private final RecipeService recipeService;
+    private final CategoryService categoryService;
+
+    public RecipeController(RecipeService recipeService, CategoryService categoryService) {
         this.recipeService = recipeService;
+        this.categoryService = categoryService;
     }
 
     @GetMapping("/dashboardUser")
@@ -23,7 +34,40 @@ public class RecipeController {
     }
 
     @GetMapping("/tambahRecipePage")
-    public String TambahRecipePage(HttpSession session, Model model){
+    public String TambahRecipePage(HttpSession session, Model model) {
+        return "tambahRecipePage";
+    }
+
+    @GetMapping("/tambahRecipe")
+    public String showTambahRecipe(Model model) {
+        model.addAttribute("categories", categoryService.getAllCategories());
+        return "tambahRecipePage";
+    }
+
+    @PostMapping("/tambahRecipe")
+    public String tambahRecipe(@RequestParam String title,
+            @RequestParam String description,
+            @RequestParam String instruction,
+            @RequestParam(required = false) List<Integer> categoryIds,
+            @RequestParam(required = false) MultipartFile photo,
+            HttpSession session,
+            Model model) {
+
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId == null) {
+            return "redirect:/LoginUser";
+        }
+
+        try {
+            recipeService.addRecipe(userId, title, description, instruction, categoryIds, photo);
+            return "redirect:/dashboardUser";
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+        } catch (IOException e) {
+            model.addAttribute("error", "Gagal menyimpan foto, coba lagi");
+        }
+
+        model.addAttribute("categories", categoryService.getAllCategories());
         return "tambahRecipePage";
     }
 }
