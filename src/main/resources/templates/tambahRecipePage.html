@@ -19,6 +19,25 @@
 
     </navbar>
 
+    <!-- <form th:action="@{/tambahRecipe}" method="post" enctype="multipart/form-data">
+        <p th:if="${error}" th:text="${error}"></p>
+
+        <input type="text" name="title" placeholder="Judul" required>
+        <textarea name="description" maxlength="100" placeholder="Deskripsi singkat" required></textarea>
+        <textarea name="instruction" placeholder="Cara pembuatan" required></textarea>
+
+        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
+
+        <div th:each="c : ${categories}">
+            <label>
+                <input type="checkbox" name="categoryIds" th:value="${c.id}">
+                <span th:text="${c.name}"></span>
+            </label>
+        </div>
+
+        <button type="submit">Tambah</button>
+    </form> -->
+
 </body>
 
 </html>
