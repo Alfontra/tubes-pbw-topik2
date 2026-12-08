@@ -1,4 +1,4 @@
-package com.example.Recipe.Sharing.category;
+package com.example.Recipe.Sharing.model;
 
 import lombok.Data;
 

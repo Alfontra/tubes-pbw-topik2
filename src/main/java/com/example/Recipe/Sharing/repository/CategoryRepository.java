@@ -1,9 +1,11 @@
-package com.example.Recipe.Sharing.category;
+package com.example.Recipe.Sharing.repository;
 
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import com.example.Recipe.Sharing.model.Category;
 
 @Repository
 public class CategoryRepository {

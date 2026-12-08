@@ -1,19 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-    <link rel="stylesheet" href="../static/css/User.css" th:href="@{/css/User.css}">
+    <link rel="stylesheet" href="../static/css/User.css">
 </head>
-
 <body>
     <navbar class="navBarV2">
-        <button class="back" th:onclick="|location.href='@{/dashboardUser}'|">
-            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}"
-                alt="back" id="backIcon">
+        <button class="back"  onclick="location.href='dashboardUser.html'">
+            <img src="../static/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
         </button>
         <h1 class="judul">Tambah Recipe</h1>
 
@@ -76,5 +73,4 @@
 
     <script src="../static/js/formRecipe.js" th:src="@{/js/formRecipe.js}" defer></script>
 </body>
-
 </html>

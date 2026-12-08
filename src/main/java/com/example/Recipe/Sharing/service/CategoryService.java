@@ -1,15 +1,22 @@
-package com.example.Recipe.Sharing.category;
+package com.example.Recipe.Sharing.service;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.example.Recipe.Sharing.model.Category;
+import com.example.Recipe.Sharing.repository.CategoryRepository;
+
 @Service 
 public class CategoryService {
     
+    private final CategoryRepository categoryRepository;
+
     @Autowired 
-    private CategoryRepository categoryRepository;
+    public CategoryService(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
 
     // menampilkan semua kategori
     public List<Category> getAllCategories() {
