@@ -44,7 +44,7 @@ body{
     outline: none;
 }
 
-#pageAddRecipe{
+.buttonDasboard{
     height: 35px;
     border-radius: 3px;
     border: none;
@@ -55,8 +55,8 @@ body{
 /*buat layout recipe & card recipe*/
 
 .IsiDashboard{
-    max-width: 1100px;
-    padding: 30px;
+    width: 100%;
+    padding: 30px 40px;
 }
 
 .layoutRecipe{
