@@ -7,8 +7,9 @@ const cardRecipe = document.querySelectorAll('.cardRecipe');
 searchInput.addEventListener('input',(event)=>{
     const kataKunci = event.target.value.toLowerCase();
     
-     cardRecipe.forEach((event)=>{
-        const hasilCarian = event.querySelector('.judulResep').textContent.toLowerCase();
-        event.style.display = hasilCarian.includes(kataKunci) ? '' : 'none';
+     cardRecipe.forEach((card)=>{
+        const hasilCarian = card.querySelector('.judulResep').textContent.toLowerCase();
+        const hasilCarianKat = card.querySelector('.daftarKategoriCard').textContent.toLowerCase();
+        card.style.display = hasilCarian.includes(kataKunci) || hasilCarianKat.includes(kataKunci) ? '' : 'none';
     });
 });

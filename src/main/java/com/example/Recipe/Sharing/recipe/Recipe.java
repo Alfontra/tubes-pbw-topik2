@@ -1,5 +1,8 @@
 package com.example.Recipe.Sharing.recipe;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,4 +19,5 @@ public class Recipe {
     private String photo_path;
     private String created_at;
     private boolean myRecipe;
+    private List<String> categoryNames = new ArrayList<>();
 }
