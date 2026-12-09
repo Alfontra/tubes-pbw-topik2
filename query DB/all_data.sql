@@ -4,7 +4,7 @@
 
 -- 1. User dummy (password semua: admin123)
 INSERT INTO users (username, email, password_hash, role) VALUES
-('Admin', 'admin@recipe.com', '$2a$10$Mhy5tTgjIgybYi8oHlQRHOqWdaRfj2YFeUDajdShXHZDgM2HNNFwC', 'admin');
+('Admin', 'admin@recipe.com', '$2a$10$Mhy5tTgjIgybYi8oHlQRHOqWdaRfj2YFeUDajdShXHZDgM2HNNFwC', 'admin'),
 ('chef_budi', 'budi@recipe.com', '$2a$10$Mhy5tTgjIgybYi8oHlQRHOqWdaRfj2YFeUDajdShXHZDgM2HNNFwC', 'user'),
 ('dapur_sari', 'sari@recipe.com', '$2a$10$Mhy5tTgjIgybYi8oHlQRHOqWdaRfj2YFeUDajdShXHZDgM2HNNFwC', 'user'),
 ('masak_rina', 'rina@recipe.com', '$2a$10$Mhy5tTgjIgybYi8oHlQRHOqWdaRfj2YFeUDajdShXHZDgM2HNNFwC', 'user'),

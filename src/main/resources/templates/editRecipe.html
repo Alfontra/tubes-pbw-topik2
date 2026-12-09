@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,12 @@
 
     <link rel="stylesheet" href="../static/css/User.css" th:href="@{/css/User.css}">
 </head>
+
 <body>
     <navbar class="navBarV2">
-        <button class="back"  th:onclick="|location.href='@{/dashboardUser}'|">
-            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}" alt="back" id="backIcon">
+        <button class="back" th:onclick="|location.href='@{/dashboardUser}'|">
+            <img src="../static/images/akar-icons_arrow-left.png" th:src="@{/images/akar-icons_arrow-left.png}"
+                alt="back" id="backIcon">
         </button>
         <h1 class="judul">Edit Recipe</h1>
 
@@ -21,15 +24,19 @@
             <input type="hidden" name="id" th:value="${recipe?.id}">
 
             <div class="kolomKiri">
+                <p th:if="${error}" th:text="${error}"></p>
+
                 <div class="grupInput">
                     <label for="inputJudul">judul</label>
-                    <input type="text" id="inputJudul" name="title" maxlength="150" required th:value="${recipe?.title}">
+                    <input type="text" id="inputJudul" name="title" maxlength="150" required
+                        th:value="${recipe?.title}">
                 </div>
 
                 <div class="grupInput">
                     <select id="pilihKategori" class="pilihKategori" aria-label="Pilih kategori">
                         <option value="" selected disabled>Pilih kategori</option>
-                        <option value="1" th:each="kat : ${categories}" th:value="${kat.id}" th:text="${kat.name}">pedas</option>
+                        <option value="1" th:each="kat : ${categories}" th:value="${kat.id}" th:text="${kat.name}">pedas
+                        </option>
                         <option value="2" th:remove="all">daging</option>
                         <option value="3" th:remove="all">sayur</option>
                     </select>
@@ -45,20 +52,23 @@
 
                 <div class="grupInput">
                     <label for="inputDeskripsi">deskripsi</label>
-                    <textarea id="inputDeskripsi" name="description" maxlength="100" required th:text="${recipe?.description}"></textarea>
+                    <textarea id="inputDeskripsi" name="description" maxlength="100" required
+                        th:text="${recipe?.description}"></textarea>
                 </div>
             </div>
 
             <div class="kolomKanan">
                 <div class="grupInput">
                     <label for="inputInstruksi">Instruksi</label>
-                    <textarea id="inputInstruksi" name="instruction" required th:text="${recipe?.instruction}"></textarea>
+                    <textarea id="inputInstruksi" name="instruction" required
+                        th:text="${recipe?.instruction}"></textarea>
                 </div>
             </div>
         </form>
 
         <div class="aksiRecipe">
-            <form id="formHapusRecipe" method="post" action="#" th:action="@{/deleteRecipe}">
+            <form id="formHapusRecipe" method="post" action="#" th:action="@{/deleteRecipe}"
+                onsubmit="return confirm('Hapus resep ini?')">
                 <input type="hidden" name="id" th:value="${recipe?.id}">
                 <button type="submit" class="tombolHapus" aria-label="Hapus resep">
                     <img src="../static/images/tempatSampah.png" th:src="@{/images/tempatSampah.png}" alt="hapus">
@@ -71,4 +81,5 @@
 
     <script src="../static/js/EditAddRecipe.js" th:src="@{/js/EditAddRecipe.js}" defer></script>
 </body>
+
 </html>
