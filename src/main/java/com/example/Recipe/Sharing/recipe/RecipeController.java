@@ -79,4 +79,21 @@ public class RecipeController {
         model.addAttribute("categories", recipeService.getCategoryNames(id));
         return "IsiResep";
     }
+
+    @GetMapping("/editRecipe")
+    public String showeditRecipe(Model model) {
+        model.addAttribute("categories", categoryService.getAllCategories());
+        return "editRecipe";
+    }
+
+    @PostMapping("/editRecipe")
+    public String editRecipe(@RequestParam String title,
+            @RequestParam String description,
+            @RequestParam String instruction,
+            @RequestParam(required = false) List<Integer> categoryIds,
+            @RequestParam(required = false) MultipartFile photo,
+            HttpSession session,
+            Model model) {
+        return "editRecipe";
+    }
 }
