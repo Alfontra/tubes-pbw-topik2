@@ -81,19 +81,58 @@ public class RecipeController {
     }
 
     @GetMapping("/editRecipe")
-    public String showeditRecipe(Model model) {
+    public String showeditRecipe(@RequestParam int id, HttpSession session, Model model) {
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId == null) {
+            return "redirect:/LoginUser";
+        }
+
+        Optional<Recipe> recipe = recipeService.getOwnedRecipe(id, userId);
+        if (recipe.isEmpty()) {
+            return "redirect:/dashboardUser";
+        }
+
+        model.addAttribute("recipe", recipe.get());
         model.addAttribute("categories", categoryService.getAllCategories());
+        model.addAttribute("selectedCategories", recipeService.getSelectedCategories(id));
         return "editRecipe";
     }
 
     @PostMapping("/editRecipe")
-    public String editRecipe(@RequestParam String title,
+    public String editRecipe(@RequestParam int id,
+            @RequestParam String title,
             @RequestParam String description,
             @RequestParam String instruction,
             @RequestParam(required = false) List<Integer> categoryIds,
-            @RequestParam(required = false) MultipartFile photo,
             HttpSession session,
             Model model) {
-        return "editRecipe";
+        Integer userId = (Integer) session.getAttribute("userId");
+
+        try {
+            recipeService.updateRecipe(id, userId, title, description, instruction, categoryIds);
+            return "redirect:/isiResep?id=" + id;
+        } catch (IllegalArgumentException e) {
+            Optional<Recipe> recipe = recipeService.getOwnedRecipe(id, userId);
+            if (recipe.isEmpty()) {
+                return "redirect:/dashboardUser";
+            }
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("recipe", recipe.get());
+            model.addAttribute("categories", categoryService.getAllCategories());
+            model.addAttribute("selectedCategories", recipeService.getSelectedCategories(id));
+            return "editRecipe";
+        }
+    }
+
+    @PostMapping("/deleteRecipe")
+    public String deleteRecipe(@RequestParam int id, HttpSession session) {
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId == null) {
+            return "redirect:/LoginUser";
+        }
+
+        recipeService.deleteRecipe(id, userId);
+
+        return "redirect:/dashboardUser";
     }
 }

@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.Recipe.Sharing.category.Category;
+
 @Service
 public class RecipeService {
 
@@ -104,5 +106,67 @@ public class RecipeService {
 
     public List<String> getCategoryNames(int recipeId) {
         return recipeRepository.findCategoryNamesByRecipeId(recipeId);
+    }
+
+    // mengembalikan resep kalau pemilik = user login
+    public Optional<Recipe> getOwnedRecipe(int id, int userId) {
+        return recipeRepository.findById(id).filter(recipe -> recipe.getUser_id() == userId);
+    }
+
+    public List<Category> getSelectedCategories(int recipeId) {
+        return recipeRepository.findCategoriesByRecipeId(recipeId);
+    }
+
+    private void validasiInput(String title, String description, String instruction) {
+        if (title == null || title.isBlank() || description == null || description.isBlank()
+                || instruction == null || instruction.isBlank()) {
+            throw new IllegalArgumentException("Judul, deskripsi, dan deskripsi tidak boleh kosong");
+        }
+        if (description.length() > 100) {
+            throw new IllegalArgumentException("Deskripsi maksimal 100 kata");
+        }
+    }
+
+    private void hapusFoto(String photoPath) {
+        if (photoPath == null || !photoPath.startsWith("/uploads/")) {
+            return;
+        }
+        try {
+            Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
+            Files.deleteIfExists(folder.resolve(Paths.get(photoPath).getFileName().toString()));
+        } catch (IOException e) {
+            // gagal hapus file
+        }
+    }
+
+    @Transactional
+    public void updateRecipe(int id, int userId, String title, String description,
+            String instruction, List<Integer> categoryIds) {
+        Recipe recipe = getOwnedRecipe(id, userId)
+                .orElseThrow(() -> new IllegalArgumentException("Resep tidak ditemukan"));
+
+        validasiInput(title, description, instruction);
+
+        recipe.setTitle(title.trim());
+        recipe.setDescription(description.trim());
+        recipe.setInstruction(instruction.trim());
+        recipeRepository.update(recipe);
+
+        // hapus kategori lama, lalu isi ulang dengan yang baru
+        recipeRepository.deleteCategories(id);
+        if (categoryIds != null) {
+            for (Integer categoryId : categoryIds.stream().distinct().toList()) {
+                recipeRepository.addCategory(id, categoryId);
+            }
+        }
+    }
+
+    @Transactional
+    public void deleteRecipe(int id, int userId) {
+        Recipe recipe = getOwnedRecipe(id, userId)
+                .orElseThrow(() -> new IllegalArgumentException("Resep tidak ditemukan"));
+
+        recipeRepository.delete(id);
+        hapusFoto(recipe.getPhoto_path());
     }
 }

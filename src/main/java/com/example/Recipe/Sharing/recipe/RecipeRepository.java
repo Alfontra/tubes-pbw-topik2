@@ -6,6 +6,8 @@ import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import com.example.Recipe.Sharing.category.Category;
+
 @Repository
 public class RecipeRepository {
 
@@ -89,5 +91,39 @@ public class RecipeRepository {
                 ORDER BY c.name
                 """;
         return jdbcTemplate.queryForList(sql, String.class, recipeId);
+    }
+
+    // kategori milik satu resep (untuk dropdown)
+    public List<Category> findCategoriesByRecipeId(int recipeId) {
+        String sql = """
+                    SELECT c.id, c.name
+                    FROM categories c
+                    JOIN recipe_categories rc ON rc.category_id = c.id
+                    WHERE rc.recipe_id = ?
+                    ORDER BY c.name
+                """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Category category = new Category();
+            category.setId(rs.getInt("id"));
+            category.setName(rs.getString("name"));
+            return category;
+        }, recipeId);
+    }
+
+    // foto belum diubah
+    public void update(Recipe recipe) {
+        String sql = "UPDATE recipes SET title = ?, description = ?, instructions = ? WHERE id = ?";
+        jdbcTemplate.update(sql, recipe.getTitle(), recipe.getDescription(),
+                recipe.getInstruction(), recipe.getId());
+    }
+
+    public void deleteCategories(int recipeId) {
+        jdbcTemplate.update("DELETE FROM recipe_categories WHERE recipe_id = ?", recipeId);
+    }
+
+    // baris di tabel recipe_categories ikut terhapus karena on delete cascade
+    public void delete(int id) {
+        jdbcTemplate.update("DELETE FROM recipes WHERE id = ?", id);
     }
 }
