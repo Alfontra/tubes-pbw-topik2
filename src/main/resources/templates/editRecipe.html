@@ -37,7 +37,7 @@
                     <ul id="daftarKategori" class="daftarKategori">
                         <li class="tagKategori" th:each="kat : ${selectedCategories}">
                             <span th:text="${kat.name}">pedas</span>
-                            <input type="hidden" name="IdKategori" value="1" th:value="${kat.id}">
+                            <input type="hidden" name="categoryIds" value="1" th:value="${kat.id}">
                             <button type="button" class="hapusTag" aria-label="Hapus kategori"></button>
                         </li>
                     </ul>
@@ -52,7 +52,7 @@
             <div class="kolomKanan">
                 <div class="grupInput">
                     <label for="inputInstruksi">Instruksi</label>
-                    <textarea id="inputInstruksi" name="instructions" required th:text="${recipe?.instruction}"></textarea>
+                    <textarea id="inputInstruksi" name="instruction" required th:text="${recipe?.instruction}"></textarea>
                 </div>
             </div>
         </form>

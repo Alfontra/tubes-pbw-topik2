@@ -6,9 +6,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 @Service
 public class RecipeService {
 
-    @Autowired
     private RecipeRepository recipeRepository;
 
     public RecipeService(RecipeRepository recipeRepository) {
@@ -42,7 +41,7 @@ public class RecipeService {
             "image/jpeg", ".jpg",
             "image/png", ".png",
             "image/webp", ".webp");
-    
+
     private String simpanFoto(MultipartFile foto) throws IOException {
         if (foto == null || foto.isEmpty()) {
             throw new IllegalArgumentException("Foto wajib diisi");
@@ -97,5 +96,13 @@ public class RecipeService {
                     .resolve(Paths.get(photoPath).getFileName().toString()));
             throw e;
         }
+    }
+
+    public Optional<Recipe> getRecipeById(int id) {
+        return recipeRepository.findById(id);
+    }
+
+    public List<String> getCategoryNames(int recipeId) {
+        return recipeRepository.findCategoryNamesByRecipeId(recipeId);
     }
 }

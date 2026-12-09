@@ -15,7 +15,7 @@
 
             <div class="AksiNavD">
                 <div class="tambahKategori">
-                    <button id="pageTambah" onclick="location.href='tambahKategori.html'" th:onclick="|location.href='@{/tambahKategori.html}'|"  >Tambah Kategori</button>
+                    <button id="pageTambah" onclick="location.href='tambahKategori'" th:onclick="|location.href='@{/tambahKategori}'|"  >Tambah Kategori</button>
                 </div>
 
                 <div class="sortBy">
@@ -33,8 +33,8 @@
                 </div>
 
                 <!-- pake href buat interaksi tanpa bootRun -->
-                <button id="pageDashboard" onclick="location.href='dashboardAdmin.html'" th:onclick="|location.href='@{/dashboardAdmin.html}'|"  >Home</button>
-                <button id="pagePengguna" onclick="location.href='daftarPengguna.html'" th:onclick="|location.href='@{/daftarPengguna.html}'|"  >Pengguna</button>
+                <button id="pageDashboard" onclick="location.href='dashboardAdmin'" th:onclick="|location.href='@{/dashboardAdmin}'|"  >Home</button>
+                <button id="pagePengguna" onclick="location.href='daftarPengguna'" th:onclick="|location.href='@{/daftarPengguna}'|"  >Pengguna</button>
             </div>
         </navbar>
         
@@ -53,10 +53,10 @@
                         <!-- data kategori -->
                         <tr th:each="cat, iter : ${categories}">
                             <td th:text="${iter.count}">1</td>
-                            <td th:text="${cat.category}">Pedas</td>
+                            <td th:text="${cat.name}">Pedas</td>
                             <td>
                                 <!-- cek th ini -->
-                            <a th:href="@{/hapus/{id}(id=${user.id})}">
+                            <a th:href="@{/hapus/{id}(id=${cat.id})}">
                                 <button class="buttonHapus">
                                     <img class="imgHapus" th:src="@{/images/tempatSampah.png}" src="../static/images/tempatSampah.png" alt="Hapus">
                                 </button>

@@ -27,7 +27,7 @@ public class AuthController {
             return halamanGagal;
         }
 
-        session.setAttribute("UserId", user.get().getId());
+        session.setAttribute("userId", user.get().getId());
         session.setAttribute("username", user.get().getUsername());
         session.setAttribute("role", user.get().getRole());
         return halamanSukses;
