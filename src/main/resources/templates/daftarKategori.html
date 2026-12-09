@@ -15,12 +15,12 @@
 
             <div class="AksiNavD">
                 <div class="tambahKategori">
-                    <button id="pageTambah" onclick="location.href='tambahKategori'" th:onclick="|location.href='@{/tambahKategori}'|"  >Tambah Kategori</button>
+                    <button id="pageTambah" onclick="location.href='tambahKategori.html'" th:onclick="|location.href='@{/tambahKategori}'|"  >Tambah Kategori</button>
                 </div>
 
                 <div class="sortBy">
                     <!-- kurang th buat sort -->
-                    <a th:href="@">
+                    <a th:href="@{/daftarKategori(keyword=${keyword}, sort=${sort == 'asc' ? 'desc' : 'asc'})}">
                         <button class="buttonSort">
                             <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}" src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
                         </button>
@@ -33,8 +33,8 @@
                 </div>
 
                 <!-- pake href buat interaksi tanpa bootRun -->
-                <button id="pageDashboard" onclick="location.href='dashboardAdmin'" th:onclick="|location.href='@{/dashboardAdmin}'|"  >Home</button>
-                <button id="pagePengguna" onclick="location.href='daftarPengguna'" th:onclick="|location.href='@{/daftarPengguna}'|"  >Pengguna</button>
+                <button id="pageDashboard" onclick="location.href='dashboardAdmin.html'" th:onclick="|location.href='@{/dashboardAdmin}'|"  >Home</button>
+                <button id="pagePengguna" onclick="location.href='daftarPengguna.html'" th:onclick="|location.href='@{/daftarPengguna}'|"  >Pengguna</button>
             </div>
         </navbar>
         

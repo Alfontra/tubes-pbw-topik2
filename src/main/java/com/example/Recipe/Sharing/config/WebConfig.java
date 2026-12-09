@@ -5,21 +5,35 @@ import java.nio.file.Paths;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-@Configuration 
-public class WebConfig implements WebMvcConfigurer{
-    
-    @Value("${app.upload-dir}") 
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Value("${app.upload-dir}")
     private String uploadDir;
 
     @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry){
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
         Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
         folder.toFile().mkdir();
 
         registry.addResourceHandler("/uploads/**")
                 .addResourceLocations(folder.toUri().toString());
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        // untuk user, tinggal login saja
+        registry.addInterceptor(new AuthInterceptor(null))
+                .addPathPatterns("/dashboardUser", "/tambahRecipe", "/editRecipe",
+                        "/deleteRecipe", "/isiResep");
+
+        // untuk admin, harus memiliki role admin
+        registry.addInterceptor(new AuthInterceptor("admin"))
+                .addPathPatterns("/dashboardAdmin", "/daftarPengguna", "/daftarKategori",
+                        "/tambahKategori", "/hapusKategori");
     }
 }

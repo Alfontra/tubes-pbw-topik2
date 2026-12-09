@@ -17,6 +17,7 @@ public class RecipeRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    // method untuk menampilkan seluruh resep di dashboard
     public List<Recipe> findAll() {
         String sql = """
                 SELECT id, user_id, title, photo_path

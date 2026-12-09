@@ -90,8 +90,12 @@ public class CategoryRepository {
 
     // menambahkan kategori
     public int save(Category category) {
-        String sql = "INSERT INTO categories (name) VALUES ?";
-
+        String sql = "INSERT INTO categories (name) VALUES (?)";
         return jdbcTemplate.update(sql, category.getName());
+    }
+
+    // menghapus kategori
+    public void delete(int id) {
+        jdbcTemplate.update("DELETE FROM categories WHERE id = ?", id);
     }
 }

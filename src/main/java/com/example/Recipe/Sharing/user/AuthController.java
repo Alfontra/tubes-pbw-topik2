@@ -2,7 +2,6 @@ package com.example.Recipe.Sharing.user;
 
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,8 +13,11 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class AuthController {
 
-    @Autowired
-    private AuthService authService;
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
 
     private String prosesLogin(String email, String password, String role,
             String halamanSukses, String halamanGagal,
@@ -83,5 +85,10 @@ public class AuthController {
         }
     }
 
+    @PostMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/LoginUser";
+    }
 
 }
