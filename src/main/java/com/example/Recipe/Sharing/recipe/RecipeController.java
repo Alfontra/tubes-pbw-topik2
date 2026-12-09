@@ -2,6 +2,7 @@ package com.example.Recipe.Sharing.recipe;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -31,11 +32,6 @@ public class RecipeController {
         Integer userId = (Integer) session.getAttribute("userId");
         model.addAttribute("recipes", recipeService.getAllRecipes(userId));
         return "dashboardUser";
-    }
-
-    @GetMapping("/tambahRecipePage")
-    public String TambahRecipePage(HttpSession session, Model model) {
-        return "tambahRecipePage";
     }
 
     @GetMapping("/tambahRecipe")
@@ -69,5 +65,18 @@ public class RecipeController {
 
         model.addAttribute("categories", categoryService.getAllCategories());
         return "tambahRecipePage";
+    }
+
+    @GetMapping("/isiResep")
+    public String isiResep(@RequestParam int id, Model model) {
+        Optional<Recipe> recipe = recipeService.getRecipeById(id);
+
+        if (recipe.isEmpty()) {
+            return "redirect:/dashboardUser"; // id tidak ditemukan
+        }
+
+        model.addAttribute("recipe", recipe.get());
+        model.addAttribute("categories", recipeService.getCategoryNames(id));
+        return "IsiResep";
     }
 }
