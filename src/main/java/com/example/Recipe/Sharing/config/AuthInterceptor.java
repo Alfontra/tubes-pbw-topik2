@@ -28,7 +28,7 @@ public class AuthInterceptor implements HandlerInterceptor {
             return false;
         }
 
-        if (requiredRole != null && requiredRole.equals(role)) {
+        if (requiredRole != null && !requiredRole.equals(role)) {
             response.sendRedirect(base + "/dashboardUser");
             return false;
         }

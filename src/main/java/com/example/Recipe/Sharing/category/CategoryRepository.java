@@ -14,7 +14,8 @@ public class CategoryRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    // mengembalikan nilai kategori yang di search
+    // mengembalikan nilai kategori berdasarkan keyword di search
+    // dan tidak peduli huruf besar/kecil
     public int countCategories(String keyword) {
         String sql = """
                 SELECT COUNT(*)
@@ -29,7 +30,7 @@ public class CategoryRepository {
         return count != null ? count : 0;
     }
 
-    // mengembalikan seluruh kategori
+    // mengembalikan seluruh kategori (untuk dropdown)
     public List<Category> findAll() {
         String sql = "SELECT * FROM categories";
 
@@ -43,36 +44,36 @@ public class CategoryRepository {
         });
     }
 
-    // mencari kategori
+    // mencari kategori berdasarkan keyword dan diurutkan berdasarkan nama
     public List<Category> findCategories(String keyword, String sortDir, int limit, int offset) {
         String direction;
 
         if (sortDir.equalsIgnoreCase("desc")) {
             direction = "DESC";
-        }else{
+        } else {
             direction = "ASC";
         }
 
         String sql = """
-            SELECT id, name
-            FROM categories
-            WHERE LOWER(name) LIKE LOWER(?)
-            ORDER BY name %s
-            LIMIT ? OFFSET ?
-            """.formatted(direction);
+                SELECT id, name
+                FROM categories
+                WHERE LOWER(name) LIKE LOWER(?)
+                ORDER BY name %s
+                LIMIT ? OFFSET ?
+                """.formatted(direction);
 
         return jdbcTemplate.query(
-            sql,
-            (rs, rowNum) -> {
-                Category category = new Category();
+                sql,
+                (rs, rowNum) -> {
+                    Category category = new Category();
 
-                category.setId(rs.getInt("id"));
-                category.setName(rs.getString("name"));
-                return category;
-            },
-            "%" + keyword + "%",
-            limit,
-            offset);
+                    category.setId(rs.getInt("id"));
+                    category.setName(rs.getString("name"));
+                    return category;
+                },
+                "%" + keyword + "%",
+                limit,
+                offset);
     }
 
     // memeriksa keberadaan kategori
@@ -80,10 +81,9 @@ public class CategoryRepository {
         String sql = "SELECT EXISTS(SELECT 1 FROM categories WHERE name = ?)";
 
         Boolean exists = jdbcTemplate.queryForObject(
-            sql,
-            Boolean.class,
-            name
-        );
+                sql,
+                Boolean.class,
+                name);
 
         return Boolean.TRUE.equals(exists);
     }

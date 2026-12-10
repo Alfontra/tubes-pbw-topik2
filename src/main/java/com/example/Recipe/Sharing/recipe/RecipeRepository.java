@@ -18,6 +18,7 @@ public class RecipeRepository {
     }
 
     // method untuk menampilkan seluruh resep di dashboard
+    // (resep terbaru ditampilkan diatas)
     public List<Recipe> findAll() {
         String sql = """
                 SELECT id, user_id, title, photo_path
@@ -25,6 +26,7 @@ public class RecipeRepository {
                 ORDER BY created_at DESC
                 """;
 
+        // mengubah 1 baris hasil query sql menjadi objek recipe 
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             Recipe recipe = new Recipe();
 
@@ -37,7 +39,7 @@ public class RecipeRepository {
         });
     }
 
-    // menyimpan resep, mengembalikan id yang dibuat sql
+    // menyimpan resep lalu mengembalikan id resep yang dibuat sql
     public int save(Recipe recipe) {
         String sql = """
                         INSERT INTO recipes (user_id, title, description, instructions, photo_path)
@@ -53,7 +55,7 @@ public class RecipeRepository {
                 recipe.getPhoto_path());
     }
 
-    // menghubungkan resep dengan 1 kategori
+    // menghubungkan 1 resep dengan 1 kategori
     public void addCategory(int recipeId, int caegoryId) {
         String sql = "INSERT INTO recipe_categories (recipe_id, category_id) VALUES (?,?)";
         jdbcTemplate.update(sql, recipeId, caegoryId);
@@ -79,10 +81,9 @@ public class RecipeRepository {
             recipe.setCreated_at(rs.getString("created_at"));
 
             return recipe;
-        }, id).stream().findFirst();
+        }, id).stream().findFirst(); // mengambil hasil ayng pertama muncul
     }
 
-    // mengambil nama-nama kategori milik satu resep
     public List<String> findCategoryNamesByRecipeId(int recipeId) {
         String sql = """
                 SELECT c.name
@@ -112,7 +113,7 @@ public class RecipeRepository {
         }, recipeId);
     }
 
-    // foto belum diubah
+    // mengubah judul, deskripsi, dan instruksi
     public void update(Recipe recipe) {
         String sql = "UPDATE recipes SET title = ?, description = ?, instructions = ? WHERE id = ?";
         jdbcTemplate.update(sql, recipe.getTitle(), recipe.getDescription(),
@@ -123,7 +124,7 @@ public class RecipeRepository {
         jdbcTemplate.update("DELETE FROM recipe_categories WHERE recipe_id = ?", recipeId);
     }
 
-    // baris di tabel recipe_categories ikut terhapus karena on delete cascade
+    // menghapus 1 resep (on delete cascade)
     public void delete(int id) {
         jdbcTemplate.update("DELETE FROM recipes WHERE id = ?", id);
     }

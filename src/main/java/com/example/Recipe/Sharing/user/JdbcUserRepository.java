@@ -14,12 +14,14 @@ public class JdbcUserRepository implements UserRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    // menyimpan data user baru sekalian mencegah sql injection
     @Override
     public void save(User user){
         String sql = "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)";
         jdbcTemplate.update(sql, user.getUsername(), user.getEmail(), user.getPassword_hash(), user.getRole());
     }
 
+    // mencari 1 user by email
     @Override
     public Optional<User> findByEmail(String email) {
         String sql = "SELECT * FROM users WHERE email = ?";
@@ -30,7 +32,8 @@ public class JdbcUserRepository implements UserRepository {
             return Optional.of(results.get(0));
         }
     }
-
+    
+    // mapTowToUser = mengubah 1 baris hasil query menjadi objek user
     private User mapRowToUser(ResultSet resultSet, int rowNum) throws SQLException {
         return new User(
             resultSet.getInt("id"),
@@ -41,6 +44,7 @@ public class JdbcUserRepository implements UserRepository {
         );
     }
 
+    // memeriksa apakah email sudah ada di tabel users
     @Override
     public boolean existByEmail(String email) {
         String sql = "SELECT EXISTS(SELECT 1 from users WHERE email = ?)";
@@ -48,6 +52,7 @@ public class JdbcUserRepository implements UserRepository {
         return Boolean.TRUE.equals(exists);
     }
 
+    // apakah username sudah ada di tabel users
     @Override
     public boolean existByUsername(String username) {
         String sql = "SELECT EXISTS(SELECT 1 from users WHERE username = ?)";
