@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <nav class="paginationContainer" th:fragment="nav(baseUrl)" th:if="${pageCount>1}">
+        <a class="pagebutton" th:if="${currentPage>1}" th:href="@{${baseUrl}(page=${currentPage-1})}">
+            <img th:src{}>
+        </a>
+        <span class="pagebtndisabled" th:if="${curentPage <= 1}">
+            <img th:src{}>
+        </span>
+
+       <span class="pageNumber" th:text="${currentPage}">1</span>
+
+        <a class="pagebutton" th:if="${currentPage<pageCount}" th:href="@{${baseUrl}(page=${currentPage+1})}">
+            <img th:src{}>
+        </a>
+        <span class="pagebtndisabled" th:if="${curentPage > pageCount}">
+            <img th:src{}>
+    </nav>
+</body>
+
+</html>
