@@ -31,6 +31,8 @@
 
             <div class="cardRecipe" th:each="recipe : ${recipes}">
 
+                <p class="deskripsiResep" th:text="${recipe.description}" hidden="hidden"></p>
+
                 <div class="daftarKategoriCard" hidden="hidden">
                     <span class="kategoriResep" th:each="kat : ${recipe.categoryNames}" th:text="${kat}">Pedas</span>
                 </div>
@@ -51,6 +53,7 @@
 
             </div>
         </div>
+        <div th:replace="~{/layout/pagination :: nav('/dashboardUser')}"></div>
     </main>
 
     <script src="../static/js/index.js" th:src="@{/js/dashboardUser.js}" defer></script>

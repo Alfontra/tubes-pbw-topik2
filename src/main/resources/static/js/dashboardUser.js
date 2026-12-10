@@ -10,6 +10,7 @@ searchInput.addEventListener('input',(event)=>{
      cardRecipe.forEach((card)=>{
         const hasilCarian = card.querySelector('.judulResep').textContent.toLowerCase();
         const hasilCarianKat = card.querySelector('.daftarKategoriCard').textContent.toLowerCase();
-        card.style.display = hasilCarian.includes(kataKunci) || hasilCarianKat.includes(kataKunci) ? '' : 'none';
+        const hasilCarianDes = card.querySelector('.deskripsiResep').textContent.toLowerCase();
+        card.style.display = hasilCarian.includes(kataKunci) || hasilCarianKat.includes(kataKunci)|| hasilCarianDes.includes(kataKunci) ? '' : 'none';
     });
 });

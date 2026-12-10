@@ -41,6 +41,7 @@ public class RecipeService {
         // menandai resep mana yang dimiliki oleh user
         for (Recipe recipe : recipes) {
             recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);
+            recipe.setCategoryNames(getCategoryNames(recipe.getId()));
         }
 
         return recipes;

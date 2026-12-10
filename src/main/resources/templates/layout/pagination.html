@@ -4,19 +4,20 @@
 <body>
     <nav class="paginationContainer" th:fragment="nav(baseUrl)" th:if="${pageCount>1}">
         <a class="pagebutton" th:if="${currentPage>1}" th:href="@{${baseUrl}(page=${currentPage-1})}">
-            <img th:src{}>
+            <img th:src="@{/images/akar-icons_arrow-left.png}" alt="prevPage">
         </a>
-        <span class="pagebtndisabled" th:if="${curentPage <= 1}">
-            <img th:src{}>
+        <span class="pagebutton pagebtndisabled" th:if="${currentPage <= 1}">
+            <img th:src="@{/images/akar-icons_arrow-left.png}" alt="prevPage">
         </span>
 
        <span class="pageNumber" th:text="${currentPage}">1</span>
 
-        <a class="pagebutton" th:if="${currentPage<pageCount}" th:href="@{${baseUrl}(page=${currentPage+1})}">
-            <img th:src{}>
+        <a class="pagebutton" th:if="${currentPage < pageCount}" th:href="@{${baseUrl}(page=${currentPage+1})}">
+            <img th:src="@{/images/akar-icons_arrow-right.png}" alt="nextPage">
         </a>
-        <span class="pagebtndisabled" th:if="${curentPage > pageCount}">
-            <img th:src{}>
+        <span class=" pagebutton pagebtndisabled" th:if="${currentPage >= pageCount}">
+            <img th:src="@{/images/akar-icons_arrow-right.png}" alt="nextPage">
+        </span>
     </nav>
 </body>
 
