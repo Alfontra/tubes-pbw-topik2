@@ -25,25 +25,29 @@ public class RecipeService {
         this.recipeRepository = recipeRepository;
     }
 
-    public List<Recipe> getAllRecipes(Integer userId) {
-        List<Recipe> recipes = recipeRepository.findAll();
-
-        for (Recipe recipe : recipes) {
-            recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);
-            recipe.setCategoryNames(getCategoryNames(recipe.getId()));
-        }
-
-        return recipes;
-    }
-
     @Value("${app.upload-dir}")
     private String uploadDir;
 
+    // list untuk tipe file apa saja yang diterima
     private static final Map<String, String> EKSTENSI = Map.of(
             "image/jpeg", ".jpg",
             "image/png", ".png",
             "image/webp", ".webp");
 
+    // mengambil seuma resep untuk di dashboard
+    public List<Recipe> getAllRecipes(Integer userId) {
+        List<Recipe> recipes = recipeRepository.findAll();
+
+        // menandai resep mana yang dimiliki oleh user
+        for (Recipe recipe : recipes) {
+            recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);
+        }
+
+        return recipes;
+    }
+
+    // method untuk menyimpan foto ke folder yang sudah dibuat
+    // dan mengembalikan path folder nya
     private String simpanFoto(MultipartFile foto) throws IOException {
         if (foto == null || foto.isEmpty()) {
             throw new IllegalArgumentException("Foto wajib diisi");
@@ -54,15 +58,20 @@ public class RecipeService {
             throw new IllegalArgumentException("Foto harus berformat JPG, PNG, atau WEBP");
         }
 
+        // nama file dibuat unik agar tidak bentrok
         String namaFile = UUID.randomUUID() + ekstensi;
 
         Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
         Files.createDirectories(folder);
+        // menyalin nama file foto ke folder
         foto.transferTo(folder.resolve(namaFile));
 
         return "/uploads/" + namaFile;
     }
 
+    // transactional: semua perintah di method ini menjadi 1 kesatuan
+    // satu gagal = semua gagal
+    // menambah resep, validasi, simpan foto, simpan resep
     @Transactional
     public void addRecipe(int userId, String title, String description, String instruction,
             List<Integer> categoryIds, MultipartFile photo) throws IOException {
@@ -94,16 +103,17 @@ public class RecipeService {
                 }
             }
         } catch (RuntimeException e) {
-            Files.deleteIfExists(Paths.get(uploadDir).toAbsolutePath().normalize()
-                    .resolve(Paths.get(photoPath).getFileName().toString()));
+            hapusFoto(photoPath);
             throw e;
         }
     }
 
+    // mengambil 1 resep by id untuk halaman detail
     public Optional<Recipe> getRecipeById(int id) {
         return recipeRepository.findById(id);
     }
 
+    // mengambil nama nama kategori milik 1 resep 
     public List<String> getCategoryNames(int recipeId) {
         return recipeRepository.findCategoryNamesByRecipeId(recipeId);
     }
@@ -113,10 +123,12 @@ public class RecipeService {
         return recipeRepository.findById(id).filter(recipe -> recipe.getUser_id() == userId);
     }
 
+    // mengambil kategori yang sudah terpilih pada satu resep untuk form edit
     public List<Category> getSelectedCategories(int recipeId) {
         return recipeRepository.findCategoriesByRecipeId(recipeId);
     }
 
+    // memeriksa isi dari form
     private void validasiInput(String title, String description, String instruction) {
         if (title == null || title.isBlank() || description == null || description.isBlank()
                 || instruction == null || instruction.isBlank()) {
@@ -127,6 +139,7 @@ public class RecipeService {
         }
     }
 
+    // menghapus file foto dari folder uploads
     private void hapusFoto(String photoPath) {
         if (photoPath == null || !photoPath.startsWith("/uploads/")) {
             return;
@@ -139,6 +152,7 @@ public class RecipeService {
         }
     }
 
+    // method untuk mengubah resep oleh user untuk resepnya sendiri
     @Transactional
     public void updateRecipe(int id, int userId, String title, String description,
             String instruction, List<Integer> categoryIds) {
@@ -161,6 +175,7 @@ public class RecipeService {
         }
     }
 
+    // menghapus resep milik user, lalu menghapus fotonya
     @Transactional
     public void deleteRecipe(int id, int userId) {
         Recipe recipe = getOwnedRecipe(id, userId)

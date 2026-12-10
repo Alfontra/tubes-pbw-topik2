@@ -26,19 +26,23 @@ public class RecipeController {
         this.categoryService = categoryService;
     }
 
+    // menampilkan semua resep
     @GetMapping("/dashboardUser")
     public String dashboardUser(HttpSession session, Model model) {
+        // mengambil userId untuk menandai kepemilikan resep
         Integer userId = (Integer) session.getAttribute("userId");
         model.addAttribute("recipes", recipeService.getAllRecipes(userId));
         return "dashboardUser";
     }
 
+    // menampilkan form tambah resep dan all kategori untuk dropdown
     @GetMapping("/tambahRecipe")
     public String showTambahRecipe(Model model) {
         model.addAttribute("categories", categoryService.getAllCategories());
         return "tambahRecipePage";
     }
 
+    // menerima form tambah resep
     @PostMapping("/tambahRecipe")
     public String tambahRecipe(@RequestParam String title,
             @RequestParam String description,
@@ -66,6 +70,7 @@ public class RecipeController {
         return "tambahRecipePage";
     }
 
+    // menampilkan halaman isi resep berisi deatil resep
     @GetMapping("/isiResep")
     public String isiResep(@RequestParam int id, Model model) {
         Optional<Recipe> recipe = recipeService.getRecipeById(id);
@@ -79,6 +84,7 @@ public class RecipeController {
         return "IsiResep";
     }
 
+    // menampilkan form edit resep (khusus pemilik resep)
     @GetMapping("/editRecipe")
     public String showeditRecipe(@RequestParam int id, HttpSession session, Model model) {
         Integer userId = (Integer) session.getAttribute("userId");
@@ -97,6 +103,7 @@ public class RecipeController {
         return "editRecipe";
     }
 
+    // menerima form edit resep
     @PostMapping("/editRecipe")
     public String editRecipe(@RequestParam int id,
             @RequestParam String title,
