@@ -78,7 +78,12 @@ public class CategoryRepository {
 
     // memeriksa keberadaan kategori
     public boolean existByName(String name) {
-        String sql = "SELECT EXISTS(SELECT 1 FROM categories WHERE name = ?)";
+        String sql = """
+                SELECT EXISTS(
+                SELECT 1 FROM categories
+                WHERE LOWER(name) = LOWER(?)
+                )
+                """;
 
         Boolean exists = jdbcTemplate.queryForObject(
                 sql,
@@ -97,5 +102,25 @@ public class CategoryRepository {
     // menghapus kategori
     public void delete(int id) {
         jdbcTemplate.update("DELETE FROM categories WHERE id = ?", id);
+    }
+
+    public List<CategoryUsage> getCategoryStatistics() {
+
+        // left join karena kategori tetap
+        // ditampilkan walaupun jumlah resep = 0
+        String sql = """
+                    SELECT c.name, COUNT(rc.recipe_id) AS total
+                    FROM categories c
+                    LEFT JOIN recipe_categories rc
+                        ON c.id, c.name
+                    ORDER BY total DESC, c.name ASC
+                """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+
+            return new CategoryUsage(
+                    rs.getString("name"),
+                    rs.getInt("total"));
+        });
     }
 }
