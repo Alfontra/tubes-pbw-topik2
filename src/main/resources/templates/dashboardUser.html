@@ -17,16 +17,22 @@
                 <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
                 <input type="text" placeholder="cari resep masakan" id="searchInput">
             </div>
-            <button id="pageAddRecipe" th:onclick="|location.href='@{/tambahRecipe}'|">Tambah Recipe</button>
+            <button class="buttonDasboard" th:onclick="|location.href='@{/tambahRecipe}'|">Tambah Recipe</button>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="buttonDasboard">Logout</button>
+            </form>
         </div>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Logout</button>
-        </form>
+
     </navbar>
 
     <main class="IsiDashboard">
         <div class="layoutRecipe" id="LayoutRecipe">
             <div class="cardRecipe" th:each="recipe : ${recipes}">
+
+                <div class="daftarKategoriCard" hidden="hidden">
+                    <span class="kategoriResep" th:each="kat : ${recipe.categoryNames}" th:text="${kat}">Pedas</span>
+                </div>
 
                 <a class="tombolEdit" th:if="${recipe.myRecipe}" th:href="@{/editRecipe(id=${recipe.id})}">
                     <img src="../static/images/clarity_edit-solid.png" th:src="@{/images/clarity_edit-solid.png}"
