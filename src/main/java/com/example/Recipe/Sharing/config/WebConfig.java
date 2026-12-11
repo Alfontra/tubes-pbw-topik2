@@ -12,11 +12,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
-// folder untuk menyimpan foto ayng diunggah
+    // folder untuk menyimpan foto ayng diunggah
     @Value("${app.upload-dir}")
     private String uploadDir;
 
-//agar browser bisa membaca gambar yang ada di dalam folder uploads     
+    // agar browser bisa membaca gambar yang ada di dalam folder uploads
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
@@ -32,13 +32,18 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         // untuk user, tinggal login saja
-        registry.addInterceptor(new AuthInterceptor(null))
+        registry.addInterceptor(new AuthInterceptor("user"))
                 .addPathPatterns("/dashboardUser", "/tambahRecipe", "/editRecipe",
                         "/deleteRecipe", "/isiResep");
 
         // untuk admin, harus memiliki role admin
         registry.addInterceptor(new AuthInterceptor("admin"))
-                .addPathPatterns("/dashboardAdmin", "/daftarPengguna", "/daftarKategori",
-                        "/tambahKategori", "/hapusKategori");
+                .addPathPatterns(
+                        "/dashboardAdmin",
+                        "/daftarPengguna",
+                        "/hapusPengguna",
+                        "/daftarKategori",
+                        "/tambahKategori",
+                        "/hapusKategori");
     }
 }
