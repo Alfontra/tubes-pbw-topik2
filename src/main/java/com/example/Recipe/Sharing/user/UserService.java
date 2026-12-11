@@ -22,6 +22,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    // mengambil daftar pengguna
     public List<User> getUsers(String keyword, String sortDir, int page) {
         if (page < 1) {
             page = 1;
