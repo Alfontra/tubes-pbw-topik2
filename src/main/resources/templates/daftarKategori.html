@@ -7,6 +7,7 @@
 
         <!-- pake href buat interaksi tanpa bootRun -->
         <link rel="stylesheet" href="../static/css/daftarKategori.css" th:href="@{/css/daftarKategori.css}">
+        <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
     </head>
 
     <body>
@@ -52,7 +53,7 @@
                     <tbody>
                         <!-- data kategori -->
                         <tr th:each="cat, iter : ${categories}">
-                            <td th:text="${iter.count}">1</td>
+                            <td th:text="${(currentPage - 1) * 10 + iter.count}">1</td>
                             <td th:text="${cat.name}">Pedas</td>
                             <td>
                                 <!-- cek th ini -->
@@ -67,9 +68,7 @@
                     
                     </table>
 
-                <div class="pagination">
-                    <button class="page">1</button>
-                </div>
+                <div th:replace="~{layout/pagination :: nav('/daftarKategori')}"></div>
             </div>
         </div>
 

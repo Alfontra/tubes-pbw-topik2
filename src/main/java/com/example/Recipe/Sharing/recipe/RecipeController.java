@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Recipe.Sharing.category.CategoryService;
+import com.example.Recipe.Sharing.config.PaginationUtil;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -28,10 +29,15 @@ public class RecipeController {
 
     // menampilkan semua resep
     @GetMapping("/dashboardUser")
-    public String dashboardUser(HttpSession session, Model model) {
+    public String dashboardUser(@RequestParam(defaultValue = "1") int page,@RequestParam(defaultValue = "") String keyword,HttpSession session, Model model) {
         // mengambil userId untuk menandai kepemilikan resep
         Integer userId = (Integer) session.getAttribute("userId");
-        model.addAttribute("recipes", recipeService.getAllRecipes(userId));
+        String k = keyword.trim();
+
+        PaginationUtil.paginate(model, "recipes", page, 12, recipeService.getTotalRecipes(k),
+            (limit, offset) -> recipeService.getPaginatedRecipes(userId, k, limit, offset));
+
+        model.addAttribute("keyword", k);
         return "dashboardUser";
     }
 
