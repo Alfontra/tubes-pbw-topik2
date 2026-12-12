@@ -1,34 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Tambah Kategori</title>
 
-        <!-- pake href buat interaksi tanpa bootRun -->
-        <link rel="stylesheet" href="../static/css/tambahKategori.css" th:href="@{/css/tambahKategori.css}">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Kategori</title>
 
-    <body>
-        <navbar class="navBar">
-            <button class="back" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori}'|">
-                <img src="/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
-            </button>
-            
-            <h1 class="judul">Tambah Kategori</h1>
-        </navbar>
-        
-        <div class="content">
-            <div class="tambahCard">
-                <div class="newCategory">
-                    <!-- cek th -->
-                    <input type="text" placeholder="Masukkan nama kategori" id="categoryName" >   
-                </div>
+    <!-- pake href buat interaksi tanpa bootRun -->
+    <link rel="stylesheet" href="../static/css/tambahKategori.css" th:href="@{/css/tambahKategori.css}">
+</head>
 
-                <!-- kurang th buat addCategory -->
-                <button id="addCategory" th:onclick="">+</button>
+<body>
+    <navbar class="navBar">
+        <button class="back" onclick="location.href='daftarKategori.html'"
+            th:onclick="|location.href='@{/daftarKategori}'|">
+            <img src="/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
+        </button>
+
+        <h1 class="judul">Tambah Kategori</h1>
+    </navbar>
+
+    <div class="content">
+        <form class="tambahCard" th:action="@{/tambahKategori}" method="post">
+            <div class="newCategory">
+                <input type="text" placeholder="Masukkan nama kategori" id="categoryName" name="name" maxlength="50"
+                    required>
             </div>
-        </div>
 
-    </body>
+            <button type="submit" id="addCategory">+</button>
+        </form>
+
+        <p th:if="${error}" th:text="${error}"></p>
+    </div>
+
+</body>
+
 </html>
