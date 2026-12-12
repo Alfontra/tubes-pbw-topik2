@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Pengguna</title>
 
-    <!-- pake href buat interaksi tanpa bootRun -->
     <link rel="stylesheet" href="../static/css/daftarPengguna.css" th:href="@{/css/daftarPengguna.css}">
+    <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
 </head>
 
 <body>
@@ -31,33 +31,10 @@
 
             <div class="searchBar">
                 <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
-                <input type="text" placeholder="cari nama pengguna" id="searchInput">
+                <input type="text" name="keyword" form="formCari" th:value="${keyword}"
+                    placeholder="cari nama pengguna" id="searchInput">
             </div>
 
-     <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
-</head>
-
-<body>
-    <navbar class="navBar">
-        <h1 class="judul">Daftar Pengguna</h1>
-
-        <div class="AksiNavD">
-            <div class="sortBy">
-                <!-- kurang th buat sort -->
-                <a th:href="@">
-                    <button class="buttonSort">
-                        <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}"
-                            src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
-                    </button>
-                </a>
-            </div>
-
-            <div class="searchBar">
-                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
-                <input type="text" placeholder="cari nama pengguna" id="searchInput">
-            </div>
-
-            <!-- pake href buat interaksi tanpa bootRun -->
             <button id="pageDashboard" onclick="location.href='dashboardAdmin'"
                 th:onclick="|location.href='@{/dashboardAdmin}'|">Home</button>
             <button id="pageKategori" onclick="location.href='daftarKategori'"
@@ -69,36 +46,18 @@
         <div class="table-container">
             <table id="dataPengguna">
                 <thead>
-                    <!-- nama kolom -->
                     <tr>
-                        <th id="No">
-                            <h3>No</h3>
-                        </th>
-                        <th id="Username">
-                            <h3>Username</h3>
-                        </th>
-                        <th id="Name-Lengkap">
-                            <h3>Nama Lengkap</h3>
-                        </th>
+                        <th id="No"><h3>No</h3></th>
+                        <th id="Username"><h3>Username</h3></th>
+                        <th id="Name-Lengkap"><h3>Email</h3></th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <!-- data pengguna -->
                     <tr th:each="user, iter : ${users}">
-                        <td th:text="${iter.count}">1</td>
+                        <td th:text="${(currentPage - 1) * 10 + iter.count}">1</td>
                         <td th:text="${user.username}">CookMaster</td>
                         <td th:text="${user.email}">cook@recipe.com</td>
-                        <!-- sebelum before -->
-                        <!-- <td>
-                            <a th:href="@{/hapus/{id}(id=${user.id})}">
-                                <button class="buttonHapus">
-                                    <img class="imgHapus" th:src="@{/images/tempatSampah.png}"
-                                        src="../static/images/tempatSampah.png" alt="Hapus">
-                                </button>
-                            </a>
-                        </td> -->
-                        <!-- setelah after -->
                         <td>
                             <form th:action="@{/hapusPengguna}" method="post"
                                 onsubmit="return confirm('Hapus pengguna ini beserta semua resepnya?')">
@@ -111,13 +70,11 @@
                         </td>
                     </tr>
                 </tbody>
-
             </table>
+
             <div th:replace="~{layout/pagination :: nav('/daftarPengguna')}"></div>
         </div>
     </div>
-
-</body>
 
 </body>
 
