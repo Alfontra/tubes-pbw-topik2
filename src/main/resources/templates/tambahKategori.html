@@ -1,31 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tambah Kategori</title>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Kategori</title>
+        <!-- pake href buat interaksi tanpa bootRun -->
+        <link rel="stylesheet" href="../static/css/tambahKategori.css" th:href="@{/css/tambahKategori.css}">
+    </head>
 
-    <!-- pake href buat interaksi tanpa bootRun -->
-    <link rel="stylesheet" href="../static/css/tambahKategori.css" th:href="@{/css/tambahKategori.css}">
-</head>
+    <body>
+        <navbar class="navBar">
+            <button class="back" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori}'|">
+                <img src="/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
+            </button>
+            
+            <h1 class="judul">Tambah Kategori</h1>
+        </navbar>
+        
+        <div class="content">
+            <form th:action="@{/tambahKategori}" method="post" class="tambahCard">
+                <div class="newCategory">
+                    <input type="text" name="name" placeholder="Masukkan nama kategori" id="categoryName" required>
+                </div>
 
-<body>
-    <navbar class="navBar">
-        <button class="back" onclick="location.href='daftarKategori.html'"
-            th:onclick="|location.href='@{/daftarKategori}'|">
-            <img src="/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
-        </button>
+                <button type="submit" id="addCategory">+</button>
+            </form>
 
-        <h1 class="judul">Tambah Kategori</h1>
-    </navbar>
-
-    <div class="content">
-        <form class="tambahCard" th:action="@{/tambahKategori}" method="post">
-            <div class="newCategory">
-                <input type="text" placeholder="Masukkan nama kategori" id="categoryName" name="name" maxlength="50"
-                    required>
-            </div>
+            <p th:if="${error}" th:text="${error}" style="color: red; margin-top: 10px;"></p>
+        </div>
 
             <button type="submit" id="addCategory">+</button>
         </form>

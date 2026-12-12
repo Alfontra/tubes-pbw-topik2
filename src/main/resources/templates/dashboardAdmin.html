@@ -8,6 +8,9 @@
 
     <!-- pake href buat interaksi tanpa bootRun -->
     <link rel="stylesheet" href="../static/css/dashboardAdmin.css" th:href="@{/css/dashboardAdmin.css}">
+
+    <!-- library css statistik/grafik -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/charts.css/dist/charts.min.css">
 </head>
 
 <body>
@@ -19,17 +22,28 @@
                 th:onclick="|location.href='@{/daftarPengguna}'|">Pengguna</button>
             <button id="pageKategori" onclick="location.href='daftarKategori'"
                 th:onclick="|location.href='@{/daftarKategori}'|">Kategori</button>
+
+            <form th:action="@{/logout}" method="post">
+                <button id="logout" type="submit">Logout</button>
+            </form>
         </div>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Logout</button>
-        </form>
     </navbar>
 
-    <div class="grafik">
-        <h2>Grafik</h2>
-        <!-- masukin grafik nanti disini -->
-        <!-- img ini cuma tes -->
-        <img src="../static/images/tes2.jpg" alt="tes">
+    <div class="content">
+        <div class="grafik">
+            <h2>Grafik Kategori</h2>
+
+            <table id="grafik-kategori" class="charts-css bar show-labels data-spacing-15">
+                <tbody>
+                    <tr th:each="item : ${categoryStats}">
+                        <th scope="row" th:text="${item.categoryName}">Makanan Utama</th>
+                        <td th:style="'--size: calc(' + ${item.recipeCount} + ' / ' + ${maxCount} + ');'">
+                            <span class="data" th:text="${item.recipeCount}">10</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
 </body>

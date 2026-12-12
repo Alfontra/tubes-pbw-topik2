@@ -12,6 +12,12 @@
 </head>
 
 <body>
+    <!-- form search: input keyword & sort terhubung lewat atribut form="formCari" -->
+    <form id="formCari" th:action="@{/daftarKategori}" method="get">
+        <button type="submit" hidden></button>
+    </form>
+    <input type="hidden" name="sort" form="formCari" th:value="${sort}">
+
     <navbar class="navBar">
         <h1 class="judul">Daftar Kategori</h1>
 
@@ -32,16 +38,9 @@
             </div>
 
             <div class="searchBar">
-                <form th:action="@{/daftarKategori}" method="get">
-
-                    <button type="submit" id="searchIcon">
-                        <img th:src="@{/images/Vector.png}" alt="Cari">
-                    </button>
-
-                    <input type="text" name="keyword" id="searchInput" placeholder="Cari kategori"
-                        th:value="${keyword}">
-
-                </form>
+                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
+                <input type="text" name="keyword" form="formCari" th:value="${keyword}" 
+                    placeholder="cari kategori" id="searchInput">
             </div>
 
             <!-- pake href buat interaksi tanpa bootRun -->
@@ -74,7 +73,8 @@
                         <td th:text="${cat.name}">Pedas</td>
                         <td>
                             <form th:action="@{/hapusKategori}" method="post"
-                                onsubmit="return confirm('Hapus kategori ini?')">
+                                th:data-name="${cat.name}"
+                                onsubmit="return confirm('Hapus kategori ' + this.dataset.name + '?')">
                                 <input type="hidden" name="id" th:value="${cat.id}">
                                 <button type="submit" class="buttonHapus">
                                     <img class="imgHapus" th:src="@{/images/tempatSampah.png}"
