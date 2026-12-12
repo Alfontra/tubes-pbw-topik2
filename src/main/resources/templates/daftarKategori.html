@@ -32,8 +32,16 @@
             </div>
 
             <div class="searchBar">
-                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
-                <input type="text" placeholder="cari kategori" id="searchInput">
+                <form th:action="@{/daftarKategori}" method="get">
+
+                    <button type="submit" id="searchIcon">
+                        <img th:src="@{/images/Vector.png}" alt="Cari">
+                    </button>
+
+                    <input type="text" name="keyword" id="searchInput" placeholder="Cari kategori"
+                        th:value="${keyword}">
+
+                </form>
             </div>
 
             <!-- pake href buat interaksi tanpa bootRun -->
