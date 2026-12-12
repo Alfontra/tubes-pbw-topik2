@@ -34,6 +34,29 @@
                 <input type="text" placeholder="cari nama pengguna" id="searchInput">
             </div>
 
+     <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
+</head>
+
+<body>
+    <navbar class="navBar">
+        <h1 class="judul">Daftar Pengguna</h1>
+
+        <div class="AksiNavD">
+            <div class="sortBy">
+                <!-- kurang th buat sort -->
+                <a th:href="@">
+                    <button class="buttonSort">
+                        <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}"
+                            src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
+                    </button>
+                </a>
+            </div>
+
+            <div class="searchBar">
+                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
+                <input type="text" placeholder="cari nama pengguna" id="searchInput">
+            </div>
+
             <!-- pake href buat interaksi tanpa bootRun -->
             <button id="pageDashboard" onclick="location.href='dashboardAdmin'"
                 th:onclick="|location.href='@{/dashboardAdmin}'|">Home</button>
@@ -90,12 +113,11 @@
                 </tbody>
 
             </table>
-
-            <div class="pagination">
-                <button class="page">1</button>
-            </div>
+            <div th:replace="~{layout/pagination :: nav('/daftarPengguna')}"></div>
         </div>
     </div>
+
+</body>
 
 </body>
 

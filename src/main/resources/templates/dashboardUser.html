@@ -7,16 +7,17 @@
     <title>Document</title>
 
     <link rel="stylesheet" href="../static/css/User.css" th:href="@{/css/User.css}">
+    <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
 </head>
 
 <body>
     <navbar class="navBar">
         <h1 class="judul">Recipe Sharing</h1>
         <div class="AksiNavD">
-            <div class="searchBar">
-                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
-                <input type="text" placeholder="cari resep masakan" id="searchInput">
-            </div>
+            <form class="searchBar" th:action="@{/dashboardUser}" method="get">
+                <img th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="cari resep masakan" id="searchInput">
+            </form>
             <button class="buttonDasboard" th:onclick="|location.href='@{/tambahRecipe}'|">Tambah Recipe</button>
 
             <form th:action="@{/logout}" method="post">
@@ -30,6 +31,8 @@
         <div class="layoutRecipe" id="LayoutRecipe">
 
             <div class="cardRecipe" th:each="recipe : ${recipes}">
+
+                <p class="deskripsiResep" th:text="${recipe.description}" hidden="hidden"></p>
 
                 <div class="daftarKategoriCard" hidden="hidden">
                     <span class="kategoriResep" th:each="kat : ${recipe.categoryNames}" th:text="${kat}">Pedas</span>
@@ -51,6 +54,7 @@
 
             </div>
         </div>
+        <div th:replace="~{layout/pagination :: nav('/dashboardUser')}"></div>
     </main>
 
     <script src="../static/js/index.js" th:src="@{/js/dashboardUser.js}" defer></script>

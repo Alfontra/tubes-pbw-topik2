@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Kategori</title>
+        <!-- pake href buat interaksi tanpa bootRun -->
+        <link rel="stylesheet" href="../static/css/daftarKategori.css" th:href="@{/css/daftarKategori.css}">
+        <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
+    </head>
 
     <!-- pake href buat interaksi tanpa bootRun -->
     <link rel="stylesheet" href="../static/css/daftarKategori.css" th:href="@{/css/daftarKategori.css}">
@@ -71,6 +75,13 @@
                         <td th:text="${cat.name}">Pedas</td>
                         <td>
                             <!-- cek th ini -->
+                    <tbody>
+                        <!-- data kategori -->
+                        <tr th:each="cat, iter : ${categories}">
+                            <td th:text="${(currentPage - 1) * 10 + iter.count}">1</td>
+                            <td th:text="${cat.name}">Pedas</td>
+                            <td>
+                                <!-- cek th ini -->
                             <a th:href="@{/hapus/{id}(id=${cat.id})}">
                                 <button class="buttonHapus">
                                     <img class="imgHapus" th:src="@{/images/tempatSampah.png}"
@@ -81,10 +92,7 @@
                     </tr>
                 </tbody>
 
-            </table>
-
-            <div class="pagination">
-                <button class="page">1</button>
+                <div th:replace="~{layout/pagination :: nav('/daftarKategori')}"></div>
             </div>
         </div>
     </div>

@@ -19,4 +19,6 @@ public interface UserRepository {
     List<String> findRecipePhotoPathsByUserId(int userId);
 
     int deleteById(int userId);
+
+    
 }
