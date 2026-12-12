@@ -1,72 +1,78 @@
 package com.example.Recipe.Sharing.recipe;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Recipe.Sharing.category.Category;
+import com.example.Recipe.Sharing.storage.FotoStorage;
 
 @Service
 public class RecipeService {
 
-    private RecipeRepository recipeRepository;
+    private final RecipeRepository recipeRepository;
+    private final FotoStorage fotoStorage;
 
-    public RecipeService(RecipeRepository recipeRepository) {
+    public RecipeService(RecipeRepository recipeRepository, FotoStorage fotoStorage) {
         this.recipeRepository = recipeRepository;
+        this.fotoStorage = fotoStorage;
     }
-
-    @Value("${app.upload-dir}")
-    private String uploadDir;
-
-    // list untuk tipe file apa saja yang diterima
-    private static final Map<String, String> EKSTENSI = Map.of(
-            "image/jpeg", ".jpg",
-            "image/png", ".png",
-            "image/webp", ".webp");
 
     // mengambil seuma resep untuk di dashboard
     public List<Recipe> getAllRecipes(Integer userId) {
         List<Recipe> recipes = recipeRepository.findAll();
+        Map<Integer, List<String>> kategori = recipeRepository.findAllCategoryNames();
 
         // menandai resep mana yang dimiliki oleh user
         for (Recipe recipe : recipes) {
             recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);
+            recipe.setCategoryNames(kategori.getOrDefault(recipe.getId(), List.of()));
         }
 
         return recipes;
     }
 
-    // method untuk menyimpan foto ke folder yang sudah dibuat
-    // dan mengembalikan path folder nya
-    private String simpanFoto(MultipartFile foto) throws IOException {
-        if (foto == null || foto.isEmpty()) {
-            throw new IllegalArgumentException("Foto wajib diisi");
+    // validasi kategori untuk aturan tambah dan edit resep
+    // kategori tidak boleh kosong
+    private List<Integer> validasiKategori(List<Integer> categoryIds) {
+        if (categoryIds == null || categoryIds.isEmpty()) {
+            throw new IllegalArgumentException("Pilih minimal satu kategori");
         }
 
-        String ekstensi = EKSTENSI.get(foto.getContentType());
-        if (ekstensi == null) {
-            throw new IllegalArgumentException("Foto harus berformat JPG, PNG, atau WEBP");
+        List<Integer> kategoriUnik = categoryIds.stream().distinct().toList();
+
+        for (Integer categoryId : kategoriUnik) {
+            if (categoryId == null) {
+                throw new IllegalArgumentException("ID kategori tidak valid");
+            }
+
+            if (!recipeRepository.categoryExist(categoryId)) {
+                throw new IllegalArgumentException("Kategori yang dipilih tidak ditemukan");
+            }
         }
 
-        // nama file dibuat unik agar tidak bentrok
-        String namaFile = UUID.randomUUID() + ekstensi;
+        return kategoriUnik;
+    }
 
-        Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
-        Files.createDirectories(folder);
-        // menyalin nama file foto ke folder
-        foto.transferTo(folder.resolve(namaFile));
+    // memeriksa isi dari form
+    private void validasiInput(String title, String description, String instruction) {
+        if (title == null || title.isBlank() || description == null || description.isBlank()
+                || instruction == null || instruction.isBlank()) {
+            throw new IllegalArgumentException("Judul, deskripsi, dan instuksi tidak boleh kosong");
+        }
 
-        return "/uploads/" + namaFile;
+        if (title.trim().length() > 150) {
+            throw new IllegalArgumentException("Judul maksimal 150 karakter");
+        }
+
+        if (description.length() > 100) {
+            throw new IllegalArgumentException("Deskripsi maksimal 100 karakter");
+        }
     }
 
     // transactional: semua perintah di method ini menjadi 1 kesatuan
@@ -76,34 +82,28 @@ public class RecipeService {
     public void addRecipe(int userId, String title, String description, String instruction,
             List<Integer> categoryIds, MultipartFile photo) throws IOException {
 
-        if (title == null || title.isBlank() || description == null || description.isBlank()
-                || instruction == null || instruction.isBlank()) {
-            throw new IllegalArgumentException("Judul, deskripsi, dan instruksi tidak boleh kosong");
-        }
+        validasiInput(title, description, instruction);
 
-        if (description.length() > 100) {
-            throw new IllegalArgumentException("Deskripsi maksimal 100 karakter");
-        }
+        List<Integer> kategoriValid = validasiKategori(categoryIds);
 
-        String photoPath = simpanFoto(photo);
+        String photoPath = fotoStorage.simpan(photo);
 
         try {
             Recipe recipe = new Recipe();
             recipe.setUser_id(userId);
-            recipe.setTitle(title);
-            recipe.setDescription(description);
-            recipe.setInstruction(instruction);
-            recipe.setPhoto_path(photoPath);
+            recipe.setTitle(title.trim());
+            recipe.setDescription(description.trim());
+            recipe.setInstruction(instruction.trim());
+            recipe.setPhoto_path(photoPath.trim());
 
             int recipeId = recipeRepository.save(recipe);
 
-            if (categoryIds != null) {
-                for (Integer categoryId : categoryIds) {
-                    recipeRepository.addCategory(recipeId, categoryId);
-                }
+            for (Integer categoryId : kategoriValid) {
+                recipeRepository.addCategory(recipeId, categoryId);
             }
         } catch (RuntimeException e) {
-            hapusFoto(photoPath);
+            // kondisi jika db gagal
+            fotoStorage.hapus(photoPath);
             throw e;
         }
     }
@@ -113,7 +113,7 @@ public class RecipeService {
         return recipeRepository.findById(id);
     }
 
-    // mengambil nama nama kategori milik 1 resep 
+    // mengambil nama nama kategori milik 1 resep
     public List<String> getCategoryNames(int recipeId) {
         return recipeRepository.findCategoryNamesByRecipeId(recipeId);
     }
@@ -128,30 +128,6 @@ public class RecipeService {
         return recipeRepository.findCategoriesByRecipeId(recipeId);
     }
 
-    // memeriksa isi dari form
-    private void validasiInput(String title, String description, String instruction) {
-        if (title == null || title.isBlank() || description == null || description.isBlank()
-                || instruction == null || instruction.isBlank()) {
-            throw new IllegalArgumentException("Judul, deskripsi, dan deskripsi tidak boleh kosong");
-        }
-        if (description.length() > 100) {
-            throw new IllegalArgumentException("Deskripsi maksimal 100 kata");
-        }
-    }
-
-    // menghapus file foto dari folder uploads
-    private void hapusFoto(String photoPath) {
-        if (photoPath == null || !photoPath.startsWith("/uploads/")) {
-            return;
-        }
-        try {
-            Path folder = Paths.get(uploadDir).toAbsolutePath().normalize();
-            Files.deleteIfExists(folder.resolve(Paths.get(photoPath).getFileName().toString()));
-        } catch (IOException e) {
-            // gagal hapus file
-        }
-    }
-
     // method untuk mengubah resep oleh user untuk resepnya sendiri
     @Transactional
     public void updateRecipe(int id, int userId, String title, String description,
@@ -160,6 +136,7 @@ public class RecipeService {
                 .orElseThrow(() -> new IllegalArgumentException("Resep tidak ditemukan"));
 
         validasiInput(title, description, instruction);
+        List<Integer> kategoriValid = validasiKategori(categoryIds);
 
         recipe.setTitle(title.trim());
         recipe.setDescription(description.trim());
@@ -168,11 +145,11 @@ public class RecipeService {
 
         // hapus kategori lama, lalu isi ulang dengan yang baru
         recipeRepository.deleteCategories(id);
-        if (categoryIds != null) {
-            for (Integer categoryId : categoryIds.stream().distinct().toList()) {
-                recipeRepository.addCategory(id, categoryId);
-            }
+
+        for (Integer categoryId : kategoriValid) {
+            recipeRepository.addCategory(id, categoryId);
         }
+
     }
 
     // menghapus resep milik user, lalu menghapus fotonya
@@ -182,6 +159,6 @@ public class RecipeService {
                 .orElseThrow(() -> new IllegalArgumentException("Resep tidak ditemukan"));
 
         recipeRepository.delete(id);
-        hapusFoto(recipe.getPhoto_path());
+        fotoStorage.hapus(recipe.getPhoto_path());
     }
 }

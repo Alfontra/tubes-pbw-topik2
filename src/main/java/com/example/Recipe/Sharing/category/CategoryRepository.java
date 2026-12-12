@@ -111,8 +111,8 @@ public class CategoryRepository {
         String sql = """
                     SELECT c.name, COUNT(rc.recipe_id) AS total
                     FROM categories c
-                    LEFT JOIN recipe_categories rc
-                        ON c.id, c.name
+                    LEFT JOIN recipe_categories rc ON rc.category_id = c.id
+                    GROUP BY c.id, c.name
                     ORDER BY total DESC, c.name ASC
                 """;
 

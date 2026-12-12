@@ -13,9 +13,9 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    private static final int PAGE_SIZE = 10;
+    public static final int PAGE_SIZE = 10;
 
-    @Value("${app.uploads-dir}")
+    @Value("${app.upload-dir}")
     private String uploadDir;
 
     public UserService(UserRepository userRepository) {
@@ -36,7 +36,7 @@ public class UserService {
     public int getTotalPages(String keyword) {
         int totalUsers = userRepository.countUsers(keyword);
 
-        return (int) Math.ceil((double) totalUsers / PAGE_SIZE);
+        return Math.max(1, (int) Math.ceil((double) totalUsers / PAGE_SIZE));
     }
 
     public void hapusFoto(String photoPath) {
