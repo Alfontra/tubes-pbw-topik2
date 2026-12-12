@@ -58,8 +58,8 @@ public class AdminController {
         model.addAttribute("users", userService.getUsers(keyword, sortDir, page));
         model.addAttribute("keyword", keyword);
         model.addAttribute("sort", sortDir);
-        model.addAttribute("page", page);
-        model.addAttribute("totalPages", totalPages);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("pageCount", totalPages);
         model.addAttribute("startNo", (page - 1) * UserService.PAGE_SIZE);
 
         return "daftarPengguna";

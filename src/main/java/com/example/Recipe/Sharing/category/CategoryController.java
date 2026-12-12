@@ -1,6 +1,5 @@
 package com.example.Recipe.Sharing.category;
 
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,8 +17,10 @@ public class CategoryController {
 
     // menampilkan page daftar kategori, search, urutan dan halaman
     @GetMapping("/daftarKategori")
-    public String daftarKategori(@RequestParam(defaultValue = "") String keyword, @RequestParam(defaultValue = "asc") String sort, @RequestParam(defaultValue = "1") int page, Model model) {
-        
+    public String daftarKategori(@RequestParam(defaultValue = "") String keyword,
+            @RequestParam(defaultValue = "asc") String sort, @RequestParam(defaultValue = "1") int page, Model model) {
+        String sortDir = "desc".equalsIgnoreCase(sort) ? "desc" : "asc";
+
         int totalPages = categoryService.getTotalPages(keyword);
 
         if (page < 1) {
@@ -30,9 +31,9 @@ public class CategoryController {
             page = totalPages;
         }
 
-        model.addAttribute("categories", categoryService.searchCategories(keyword, sort, page));
+        model.addAttribute("categories", categoryService.searchCategories(keyword, sortDir, page));
         model.addAttribute("keyword", keyword);
-        model.addAttribute("sort", sort);
+        model.addAttribute("sort", sortDir);
         model.addAttribute("currentPage", page);
         model.addAttribute("pageCount", totalPages);
         return "daftarKategori";
