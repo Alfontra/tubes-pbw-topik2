@@ -29,13 +29,14 @@ public class RecipeController {
 
     // menampilkan semua resep
     @GetMapping("/dashboardUser")
-    public String dashboardUser(@RequestParam(defaultValue = "1") int page,@RequestParam(defaultValue = "") String keyword,HttpSession session, Model model) {
+    public String dashboardUser(@RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "") String keyword, HttpSession session, Model model) {
         // mengambil userId untuk menandai kepemilikan resep
         Integer userId = (Integer) session.getAttribute("userId");
         String k = keyword.trim();
 
         PaginationUtil.paginate(model, "recipes", page, 12, recipeService.getTotalRecipes(k),
-            (limit, offset) -> recipeService.getPaginatedRecipes(userId, k, limit, offset));
+                (limit, offset) -> recipeService.getPaginatedRecipes(userId, k, limit, offset));
 
         model.addAttribute("keyword", k);
         return "dashboardUser";
@@ -120,6 +121,10 @@ public class RecipeController {
             Model model) {
         Integer userId = (Integer) session.getAttribute("userId");
 
+        if (userId == null) {
+            return "redirect:/LoginUser";
+        }
+
         try {
             recipeService.updateRecipe(id, userId, title, description, instruction, categoryIds);
             return "redirect:/isiResep?id=" + id;
@@ -143,7 +148,11 @@ public class RecipeController {
             return "redirect:/LoginUser";
         }
 
-        recipeService.deleteRecipe(id, userId);
+        try {
+            recipeService.deleteRecipe(id, userId);
+        } catch (IllegalArgumentException e) {
+            // bukan resep milik user ini: tidak dihapus
+        }
 
         return "redirect:/dashboardUser";
     }
