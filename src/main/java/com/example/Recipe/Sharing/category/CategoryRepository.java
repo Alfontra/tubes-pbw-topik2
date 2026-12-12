@@ -43,12 +43,14 @@ public class CategoryRepository {
             return category;
         });
     }
-     //Menghitung total seluruh resep di database untuk paginasi
+
+    //Menghitung total seluruh resep di database untuk paginasi
     public int countAll() {
         String sql = "SELECT COUNT(*) FROM categories";
         Integer total = jdbcTemplate.queryForObject(sql, Integer.class);
         return (total != null) ? total : 0;
     }
+    
     //mengambil resep per halaman menggunakan LIMIT dan OFFSET
     public List<Category> findPaginated(int limit, int offset) {
         String sql = """

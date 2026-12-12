@@ -19,15 +19,15 @@
         </navbar>
         
         <div class="content">
-            <div class="tambahCard">
+            <form th:action="@{/tambahKategori}" method="post" class="tambahCard">
                 <div class="newCategory">
-                    <!-- cek th -->
-                    <input type="text" placeholder="Masukkan nama kategori" id="categoryName" >   
+                    <input type="text" name="name" placeholder="Masukkan nama kategori" id="categoryName" required>
                 </div>
 
-                <!-- kurang th buat addCategory -->
-                <button id="addCategory" th:onclick="">+</button>
-            </div>
+                <button type="submit" id="addCategory">+</button>
+            </form>
+
+            <p th:if="${error}" th:text="${error}" style="color: red; margin-top: 10px;"></p>
         </div>
 
     </body>
