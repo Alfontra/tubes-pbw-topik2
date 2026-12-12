@@ -18,8 +18,7 @@ public class CategoryController {
     // menampilkan page daftar kategori, search, urutan dan halaman
     @GetMapping("/daftarKategori")
     public String daftarKategori(@RequestParam(defaultValue = "") String keyword,
-            @RequestParam(defaultValue = "asc") String sort, @RequestParam(defaultValue = "1") int page, Model model) {
-        String sortDir = "desc".equalsIgnoreCase(sort) ? "desc" : "asc";
+        @RequestParam(defaultValue = "asc") String sort, @RequestParam(defaultValue = "1") int page, Model model) {
 
         int totalPages = categoryService.getTotalPages(keyword);
 
@@ -31,9 +30,9 @@ public class CategoryController {
             page = totalPages;
         }
 
-        model.addAttribute("categories", categoryService.searchCategories(keyword, sortDir, page));
+        model.addAttribute("categories", categoryService.searchCategories(keyword, sort, page));
         model.addAttribute("keyword", keyword);
-        model.addAttribute("sort", sortDir);
+        model.addAttribute("sort", sort);
         model.addAttribute("currentPage", page);
         model.addAttribute("pageCount", totalPages);
         return "daftarKategori";

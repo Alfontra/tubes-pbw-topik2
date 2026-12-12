@@ -50,11 +50,10 @@ public class AdminController {
             page = totalPages;
         }
 
-        String sortDir = "desc".equalsIgnoreCase(sort) ? "desc" : "asc";
 
-       model.addAttribute("users", userService.getUsers(keyword, sortDir, page));
+       model.addAttribute("users", userService.getUsers(keyword, sort, page));
        model.addAttribute("keyword", keyword);
-       model.addAttribute("sort", sortDir);
+       model.addAttribute("sort", sort);
        model.addAttribute("currentPage", page);
        model.addAttribute("pageCount", totalPages);
        return "daftarPengguna";
