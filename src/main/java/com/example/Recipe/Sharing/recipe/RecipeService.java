@@ -185,4 +185,21 @@ public class RecipeService {
         recipeRepository.delete(id);
         hapusFoto(recipe.getPhoto_path());
     }
+
+
+    public int getTotalRecipes(String keyword) {
+        return recipeRepository.countSearch(keyword);
+    }
+
+    //method penghubung untuk menampilkan resep di dashboard user dengan pagination
+    public List<Recipe> getPaginatedRecipes(Integer userId,String keyword, int limit, int offset) {
+    List<Recipe> recipes = recipeRepository.findPaginated(keyword,limit, offset);
+
+        for (Recipe recipe : recipes) {
+            recipe.setMyRecipe(userId != null && recipe.getUser_id() == userId);
+            recipe.setCategoryNames(recipeRepository.findCategoryNamesByRecipeId(recipe.getId()));
+        }
+
+    return recipes;
+    }
 }

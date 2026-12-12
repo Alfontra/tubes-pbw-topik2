@@ -43,6 +43,28 @@ public class CategoryRepository {
             return category;
         });
     }
+     //Menghitung total seluruh resep di database untuk paginasi
+    public int countAll() {
+        String sql = "SELECT COUNT(*) FROM categories";
+        Integer total = jdbcTemplate.queryForObject(sql, Integer.class);
+        return (total != null) ? total : 0;
+    }
+    //mengambil resep per halaman menggunakan LIMIT dan OFFSET
+    public List<Category> findPaginated(int limit, int offset) {
+        String sql = """
+                SELECT id, name
+                FROM categories
+                ORDER BY id ASC
+                LIMIT ? OFFSET ?
+                """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Category category = new Category();
+            category.setId(rs.getInt("id"));
+            category.setName(rs.getString("name"));
+            return category;
+        }, limit, offset);
+    }
 
     // mencari kategori berdasarkan keyword dan diurutkan berdasarkan nama
     public List<Category> findCategories(String keyword, String sortDir, int limit, int offset) {
@@ -108,12 +130,13 @@ public class CategoryRepository {
 
         // left join karena kategori tetap
         // ditampilkan walaupun jumlah resep = 0
-        String sql = """
-                    SELECT c.name, COUNT(rc.recipe_id) AS total
-                    FROM categories c
-                    LEFT JOIN recipe_categories rc
-                        ON c.id, c.name
-                    ORDER BY total DESC, c.name ASC
+       String sql = """
+                SELECT c.name, COUNT(rc.recipe_id) AS total
+                FROM categories c
+                LEFT JOIN recipe_categories rc
+                    ON rc.category_id = c.id
+                GROUP BY c.id, c.name
+                ORDER BY total DESC, c.name ASC
                 """;
 
         return jdbcTemplate.query(sql, (rs, rowNum) -> {

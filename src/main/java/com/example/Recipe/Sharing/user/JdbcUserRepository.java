@@ -81,7 +81,7 @@ public class JdbcUserRepository implements UserRepository {
 
         sql += " ORDER BY username" + direction;
 
-        sql += "LIMIT ? OFFSET ?";
+        sql += " LIMIT ? OFFSET ?";
         params.add(limit);
         params.add(offset);
 

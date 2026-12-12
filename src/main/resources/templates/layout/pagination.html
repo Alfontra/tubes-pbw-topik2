@@ -3,7 +3,7 @@
 
 <body>
     <nav class="paginationContainer" th:fragment="nav(baseUrl)" th:if="${pageCount>1}">
-        <a class="pagebutton" th:if="${currentPage>1}" th:href="@{${baseUrl}(page=${currentPage-1})}">
+        <a class="pagebutton" th:if="${currentPage>1}" th:href="@{${baseUrl}(page=${currentPage-1})}" keyword=${keyword}, sort=${sort})}>
             <img th:src="@{/images/akar-icons_arrow-left.png}" alt="prevPage">
         </a>
         <span class="pagebutton pagebtndisabled" th:if="${currentPage <= 1}">
@@ -12,7 +12,7 @@
 
        <span class="pageNumber" th:text="${currentPage}">1</span>
 
-        <a class="pagebutton" th:if="${currentPage < pageCount}" th:href="@{${baseUrl}(page=${currentPage+1})}">
+        <a class="pagebutton" th:if="${currentPage < pageCount}" th:href="@{${baseUrl}(page=${currentPage+1})}" keyword=${keyword}, sort=${sort})}>
             <img th:src="@{/images/akar-icons_arrow-right.png}" alt="nextPage">
         </a>
         <span class=" pagebutton pagebtndisabled" th:if="${currentPage >= pageCount}">

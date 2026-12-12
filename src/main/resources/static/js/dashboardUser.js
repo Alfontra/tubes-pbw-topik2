@@ -5,7 +5,7 @@ const cardRecipe = document.querySelectorAll('.cardRecipe');
 
 /*cari resep */
 searchInput.addEventListener('input',(event)=>{
-    const kataKunci = event.target.value.toLowerCase();
+    const kataKunci = event.target.value.toLowerCase().trim();
     
      cardRecipe.forEach((card)=>{
         const hasilCarian = card.querySelector('.judulResep').textContent.toLowerCase();
