@@ -39,10 +39,7 @@ public class AdminController {
 
     // menampilkan daftar pengguna
     @GetMapping("/daftarPengguna")
-    public String daftarPengguna(@RequestParam(defaultValue = "") String keyword,
-            @RequestParam(defaultValue = "asc") String sort,
-            @RequestParam(defaultValue = "1") int page,
-            Model model) {
+    public String daftarPengguna(@RequestParam(defaultValue = "") String keyword, @RequestParam(defaultValue = "asc") String sort, @RequestParam(defaultValue = "1") int page, Model model) {
         int totalPages = userService.getTotalPages(keyword);
 
         if (page < 1) {
@@ -53,16 +50,12 @@ public class AdminController {
             page = totalPages;
         }
 
-        String sortDir = "desc".equalsIgnoreCase(sort) ? "desc" : "asc";
-
-        model.addAttribute("users", userService.getUsers(keyword, sortDir, page));
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("sort", sortDir);
-        model.addAttribute("currentPage", page);
-        model.addAttribute("pageCount", totalPages);
-        model.addAttribute("startNo", (page - 1) * UserService.PAGE_SIZE);
-
-        return "daftarPengguna";
+       model.addAttribute("users", userService.getUsers(keyword, sort, page));
+       model.addAttribute("keyword", keyword);
+       model.addAttribute("sort", sort);
+       model.addAttribute("currentPage", page);
+       model.addAttribute("pageCount", totalPages);
+       return "daftarPengguna";
     }
 
     @PostMapping("/hapusPengguna")

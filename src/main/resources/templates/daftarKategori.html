@@ -1,77 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Daftar Kategori</title>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Kategori</title>
         <!-- pake href buat interaksi tanpa bootRun -->
         <link rel="stylesheet" href="../static/css/daftarKategori.css" th:href="@{/css/daftarKategori.css}">
         <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
     </head>
-</head>
 
-<body>
+    <body>
+        <navbar class="navBar">
+            <h1 class="judul">Daftar Kategori</h1>
 
-    <form id="formCari" th:action="@{/daftarKategori}" method="get">
-        <button type="submit" hidden></button>
-    </form>
-    <input type="hidden" name="sort" form="formCari" th:value="${sort}">
-    
-    <navbar class="navBar">
-        <h1 class="judul">Daftar Kategori</h1>
+            <div class="AksiNavD">
+                <div class="tambahKategori">
+                    <button id="pageTambah" onclick="location.href='tambahKategori.html'" th:onclick="|location.href='@{/tambahKategori}'|"  >Tambah Kategori</button>
+                </div>
 
-        <div class="AksiNavD">
-            <div class="tambahKategori">
-                <button id="pageTambah" onclick="location.href='tambahKategori.html'"
-                    th:onclick="|location.href='@{/tambahKategori}'|">Tambah Kategori</button>
+                <div class="sortBy">
+                    <!-- kurang th buat sort -->
+                    <a th:href="@{/daftarKategori(keyword=${keyword}, sort=${sort == 'asc' ? 'desc' : 'asc'})}">
+                        <button class="buttonSort">
+                            <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}" src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
+                        </button>
+                    </a>
+                </div>
+
+                <div class="searchBar">
+                    <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
+                    <input type="text" placeholder="cari kategori" id="searchInput">   
+                </div>
+
+                <!-- pake href buat interaksi tanpa bootRun -->
+                <button id="pageDashboard" onclick="location.href='dashboardAdmin.html'" th:onclick="|location.href='@{/dashboardAdmin}'|"  >Home</button>
+                <button id="pagePengguna" onclick="location.href='daftarPengguna.html'" th:onclick="|location.href='@{/daftarPengguna}'|"  >Pengguna</button>
             </div>
+        </navbar>
+        
+        <div class="content">
+            <div class="table-container">
+                <table id="dataKategori">
+                    <thead>
+                        <!-- nama kolom -->
+                        <tr>
+                            <th id="No"><h3>No</h3></th>
+                            <th id="Kategori"><h3>Kategori</h3></th>
+                        </tr>
+                    </thead>
 
-            <div class="sortBy">
-                <!-- kurang th buat sort -->
-                <a th:href="@{/daftarKategori(keyword=${keyword}, sort=${sort == 'asc' ? 'desc' : 'asc'})}">
-                    <button class="buttonSort">
-                        <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}"
-                            src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
-                    </button>
-                </a>
-            </div>
-
-            <div class="searchBar">
-                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
-                <input type="text" placeholder="cari kategori" id="searchInput">
-            </div>
-
-            <!-- pake href buat interaksi tanpa bootRun -->
-            <button id="pageDashboard" onclick="location.href='dashboardAdmin.html'"
-                th:onclick="|location.href='@{/dashboardAdmin}'|">Home</button>
-            <button id="pagePengguna" onclick="location.href='daftarPengguna.html'"
-                th:onclick="|location.href='@{/daftarPengguna}'|">Pengguna</button>
-        </div>
-    </navbar>
-
-    <div class="content">
-        <div class="table-container">
-            <table id="dataKategori">
-                <thead>
-                    <!-- nama kolom -->
-                    <tr>
-                        <th id="No">
-                            <h3>No</h3>
-                        </th>
-                        <th id="Kategori">
-                            <h3>Kategori</h3>
-                        </th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <!-- data kategori -->
-                    <tr th:each="cat, iter : ${categories}">
-                        <td th:text="${iter.count}">1</td>
-                        <td th:text="${cat.name}">Pedas</td>
-                        <td>
-                            <!-- cek th ini -->
                     <tbody>
                         <!-- data kategori -->
                         <tr th:each="cat, iter : ${categories}">
@@ -81,19 +59,18 @@
                                 <!-- cek th ini -->
                             <a th:href="@{/hapus/{id}(id=${cat.id})}">
                                 <button class="buttonHapus">
-                                    <img class="imgHapus" th:src="@{/images/tempatSampah.png}"
-                                        src="../static/images/tempatSampah.png" alt="Hapus">
+                                    <img class="imgHapus" th:src="@{/images/tempatSampah.png}" src="../static/images/tempatSampah.png" alt="Hapus">
                                 </button>
                             </a>
-                        </td>
-                    </tr>
-                </tbody>
+                            </td>
+                        </tr>
+                    </tbody>
+                    
+                    </table>
 
                 <div th:replace="~{layout/pagination :: nav('/daftarKategori')}"></div>
             </div>
         </div>
-    </div>
 
-</body>
-
+    </body>
 </html>
