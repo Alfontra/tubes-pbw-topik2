@@ -53,4 +53,8 @@ public class CategoryService {
     public void deleteCategory(int id) {
         categoryRepository.delete(id);
     }
+
+    public List<CategoryUsage> getCategoryStatistics() {
+        return categoryRepository.getCategoryStatistics();
+    }
 }
