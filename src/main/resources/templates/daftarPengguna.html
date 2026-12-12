@@ -8,6 +8,32 @@
 
     <!-- pake href buat interaksi tanpa bootRun -->
     <link rel="stylesheet" href="../static/css/daftarPengguna.css" th:href="@{/css/daftarPengguna.css}">
+</head>
+
+<body>
+    <form id="formCari" th:action="@{/daftarPengguna}" method="get">
+        <button type="submit" hidden></button>
+    </form>
+    <input type="hidden" name="sort" form="formCari" th:value="${sort}">
+
+    <navbar class="navBar">
+        <h1 class="judul">Daftar Pengguna</h1>
+
+        <div class="AksiNavD">
+            <div class="sortBy">
+                <a th:href="@{/daftarPengguna(keyword=${keyword}, sort=${sort == 'asc' ? 'desc' : 'asc'})}">
+                    <button class="buttonSort">
+                        <img class="imgSort" th:src="@{/images/cuida_sort-descending-duotone.png}"
+                            src="../static/images/cuida_sort-descending-duotone.png" alt="Sort">
+                    </button>
+                </a>
+            </div>
+
+            <div class="searchBar">
+                <img src="../static/images/Vector.png" th:src="@{/images/Vector.png}" alt="search" id="searchIcon">
+                <input type="text" placeholder="cari nama pengguna" id="searchInput">
+            </div>
+
      <link rel="stylesheet" href="../static/css/Paginasi.css" th:href="@{/css/Paginasi.css}">
 </head>
 
@@ -60,16 +86,28 @@
                 <tbody>
                     <!-- data pengguna -->
                     <tr th:each="user, iter : ${users}">
-                        <td th:text="${(currentPage - 1) * 10 + iter.count}">1</td>
+                        <td th:text="${iter.count}">1</td>
                         <td th:text="${user.username}">CookMaster</td>
-                        <td th:text="${user.namaLengkap}">Thomas Wilbert Alfontra</td>
-                        <td>
+                        <td th:text="${user.email}">cook@recipe.com</td>
+                        <!-- sebelum before -->
+                        <!-- <td>
                             <a th:href="@{/hapus/{id}(id=${user.id})}">
                                 <button class="buttonHapus">
                                     <img class="imgHapus" th:src="@{/images/tempatSampah.png}"
                                         src="../static/images/tempatSampah.png" alt="Hapus">
                                 </button>
                             </a>
+                        </td> -->
+                        <!-- setelah after -->
+                        <td>
+                            <form th:action="@{/hapusPengguna}" method="post"
+                                onsubmit="return confirm('Hapus pengguna ini beserta semua resepnya?')">
+                                <input type="hidden" name="id" th:value="${user.id}">
+                                <button type="submit" class="buttonHapus">
+                                    <img class="imgHapus" th:src="@{/images/tempatSampah.png}"
+                                        src="../static/images/tempatSampah.png" alt="Hapus">
+                                </button>
+                            </form>
                         </td>
                     </tr>
                 </tbody>
@@ -77,8 +115,9 @@
             </table>
             <div th:replace="~{layout/pagination :: nav('/daftarPengguna')}"></div>
         </div>
-
     </div>
+
+</body>
 
 </body>
 

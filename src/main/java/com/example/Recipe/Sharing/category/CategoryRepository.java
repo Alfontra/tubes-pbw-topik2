@@ -130,13 +130,12 @@ public class CategoryRepository {
 
         // left join karena kategori tetap
         // ditampilkan walaupun jumlah resep = 0
-       String sql = """
-                SELECT c.name, COUNT(rc.recipe_id) AS total
-                FROM categories c
-                LEFT JOIN recipe_categories rc
-                    ON rc.category_id = c.id
-                GROUP BY c.id, c.name
-                ORDER BY total DESC, c.name ASC
+        String sql = """
+                    SELECT c.name, COUNT(rc.recipe_id) AS total
+                    FROM categories c
+                    LEFT JOIN recipe_categories rc ON rc.category_id = c.id
+                    GROUP BY c.id, c.name
+                    ORDER BY total DESC, c.name ASC
                 """;
 
         return jdbcTemplate.query(sql, (rs, rowNum) -> {

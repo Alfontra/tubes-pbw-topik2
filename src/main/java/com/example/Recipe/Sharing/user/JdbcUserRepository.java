@@ -79,7 +79,7 @@ public class JdbcUserRepository implements UserRepository {
         // pengurutan username
         String direction = "DESC".equalsIgnoreCase(sortDir) ? "DESC" : "ASC";
 
-        sql += " ORDER BY username" + direction;
+        sql += " ORDER BY username " + direction;
 
         sql += " LIMIT ? OFFSET ?";
         params.add(limit);

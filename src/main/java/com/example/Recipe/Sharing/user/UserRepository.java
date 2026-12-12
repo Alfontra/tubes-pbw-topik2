@@ -3,9 +3,6 @@ package com.example.Recipe.Sharing.user;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.stereotype.Repository;
-
-@Repository 
 public interface UserRepository {
     void save(User user);
     // mencari user by email

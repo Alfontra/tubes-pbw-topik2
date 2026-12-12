@@ -1,6 +1,9 @@
 package com.example.Recipe.Sharing.recipe;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -21,52 +24,39 @@ public class RecipeRepository {
     // (resep terbaru ditampilkan diatas)
     public List<Recipe> findAll() {
         String sql = """
-                SELECT id, user_id, title, photo_path
+                SELECT id, user_id, title, description, photo_path
                 FROM recipes
                 ORDER BY created_at DESC
                 """;
 
-        // mengubah 1 baris hasil query sql menjadi objek recipe 
+        // mengubah 1 baris hasil query sql menjadi objek recipe
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             Recipe recipe = new Recipe();
 
             recipe.setId(rs.getInt("id"));
             recipe.setUser_id(rs.getInt("user_id"));
             recipe.setTitle(rs.getString("title"));
+            recipe.setDescription(rs.getString("description"));
             recipe.setPhoto_path(rs.getString("photo_path"));
 
             return recipe;
         });
     }
 
-   private static final String WHERE_SEARCH = """
-        WHERE r.title ILIKE ? OR r.description ILIKE ?
-           OR EXISTS (SELECT 1 FROM recipe_categories rc
-                      JOIN categories c ON c.id = rc.category_id
-                      WHERE rc.recipe_id = r.id AND c.name ILIKE ?)
-        """;
+    public Map<Integer, List<String>> findAllCategoryNames() {
+        String sql = """
+                SELECT rc.recipe_id, c.name
+                FROM recipe_categories rc
+                JOIN categories c ON c.id = rc.category_id
+                ORDER BY c.name
+                """;
 
-    public int countSearch(String keyword) {
-    String k = "%" + keyword + "%";
-    Integer total = jdbcTemplate.queryForObject(
-            "SELECT COUNT(*) FROM recipes r " + WHERE_SEARCH, Integer.class, k, k, k);
-    return total != null ? total : 0;
-    }
-
-    public List<Recipe> findPaginated(String keyword, int limit, int offset) {
-        String k = "%" + keyword + "%";
-        String sql = "SELECT r.id, r.user_id, r.title, r.description, r.photo_path FROM recipes r "
-                + WHERE_SEARCH + " ORDER BY r.created_at DESC, r.id DESC LIMIT ? OFFSET ?";
-                
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-            Recipe recipe = new Recipe();
-            recipe.setId(rs.getInt("id"));
-            recipe.setUser_id(rs.getInt("user_id"));
-            recipe.setTitle(rs.getString("title"));
-            recipe.setDescription(rs.getString("description"));
-            recipe.setPhoto_path(rs.getString("photo_path"));
-            return recipe;
-        }, k, k, k, limit, offset);
+        Map<Integer, List<String>> hasil = new HashMap<>();
+        jdbcTemplate.query(sql, rs -> {
+            hasil.computeIfAbsent(rs.getInt("recipe_id"), k -> new ArrayList<>())
+                    .add(rs.getString("name"));
+        });
+        return hasil;
     }
 
     // menyimpan resep lalu mengembalikan id resep yang dibuat sql
@@ -89,6 +79,13 @@ public class RecipeRepository {
     public void addCategory(int recipeId, int caegoryId) {
         String sql = "INSERT INTO recipe_categories (recipe_id, category_id) VALUES (?,?)";
         jdbcTemplate.update(sql, recipeId, caegoryId);
+    }
+
+    public boolean categoryExist(int categoryId) {
+        String sql = "SELECT EXISTS(SELECT 1 FROM categories WHERE id = ?)";
+        Boolean exist = jdbcTemplate.queryForObject(sql, Boolean.class, categoryId);
+
+        return Boolean.TRUE.equals(exist);
     }
 
     // mengambil satu resep lengkap
