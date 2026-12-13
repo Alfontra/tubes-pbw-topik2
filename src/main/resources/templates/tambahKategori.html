@@ -11,24 +11,31 @@
 
     <body>
         <navbar class="navBar">
-            <button class="back" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori.html}'|">
-                <img src="../static/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
+            <button class="back" onclick="location.href='daftarKategori.html'" th:onclick="|location.href='@{/daftarKategori}'|">
+                <img src="/images/akar-icons_arrow-left.png" alt="back" id="backIcon">
             </button>
             
             <h1 class="judul">Tambah Kategori</h1>
         </navbar>
         
         <div class="content">
-            <div class="tambahCard">
+            <form th:action="@{/tambahKategori}" method="post" class="tambahCard">
                 <div class="newCategory">
-                    <!-- cek th -->
-                    <input type="text" placeholder="Masukkan nama kategori" id="categoryName">   
+                    <input type="text" name="name" placeholder="Masukkan nama kategori" id="categoryName" required>
                 </div>
 
-                <!-- kurang th buat addCategory -->
-                <button id="addCategory" th:onclick="">+</button>
-            </div>
+                <button type="submit" id="addCategory">+</button>
+            </form>
+
+            <p th:if="${error}" th:text="${error}" style="color: red; margin-top: 10px;"></p>
         </div>
 
-    </body>
+            <button type="submit" id="addCategory">+</button>
+        </form>
+
+        <p th:if="${error}" th:text="${error}"></p>
+    </div>
+
+</body>
+
 </html>

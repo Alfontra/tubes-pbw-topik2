@@ -1,38 +1,44 @@
 package com.example.Recipe.Sharing.category;
 
-import java.util.List;
-
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-@Controller 
-@RequestMapping("/categories")
+@Controller
 public class CategoryController {
-    
+
     private final CategoryService categoryService;
 
     public CategoryController(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
 
-    // menampilkan semua kategori
-    @GetMapping 
-    public List<Category> getAllCategories() {
-        return categoryService.getAllCategories();
+    // menampilkan form tambah kategori
+    @GetMapping("/tambahKategori")
+    public String tambahKategori() {
+        return "tambahKategori";
     }
 
-    // menambahkan kategori
-    @PostMapping 
-    public String addCategory(@RequestBody Category category) {
+    // menerima form tambah kategori
+    @PostMapping("/tambahKategori")
+    public String tambahKategori(@RequestParam String name, Model model) {
         try {
+            Category category = new Category();
+            category.setName(name);
             categoryService.addCategory(category);
-
-            return "Kategori berhasil ditambahkan";
+            return "redirect:/daftarKategori";
         } catch (IllegalArgumentException e) {
-            return e.getMessage();
+            model.addAttribute("error", e.getMessage());
+            return "tambahKategori";
         }
+    }
+
+    // method untuk menghapus ketegori
+    @PostMapping("/hapusKategori")
+    public String hapusKategori(@RequestParam int id) {
+        categoryService.deleteCategory(id);
+        return "redirect:/daftarKategori";
     }
 }

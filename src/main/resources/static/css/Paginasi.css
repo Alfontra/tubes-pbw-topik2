@@ -1,0 +1,40 @@
+.paginationContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0 20px;
+}
+
+.pagebutton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #FFA24B;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.pagebutton:hover:not(.pagebtndisabled) {
+    opacity: 0.85;
+}
+
+.pagebutton img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.pagebtndisabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pageNumber {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
